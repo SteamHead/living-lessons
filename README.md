@@ -21,6 +21,7 @@ any visible UI. See [CLAUDE-CODE-HANDOFF.md](CLAUDE-CODE-HANDOFF.md).
 | `hexagons/` | Hexagon Activity Library: reusable classroom activities that grant 1-3 skill badges each. [Schema](hexagons/_README.md). |
 | `skills/` | 50 canonical skill files: 22 core badges, 2 chart placeholders, 26 tool skills — each with a 5-level depth ladder. [Start here](skills/_README.md). |
 | `classes/` | Class identity: one file per class per year, authored by hand a few times a year. [Schema](classes/_README.md). Class *activity* lives in the database instead — the write-path rule is D21. |
+| `src/` | The Astro app: content-collection schemas, layouts, and routes. Astro on a Cloudflare Worker, mirroring `steamhead-site-rebuild`. `npm install && npm run dev`. |
 | `design/design-brief.md` | Design brief for the projected interface |
 | `design/tokens.css` | SteamHead brand tokens + provisional Living Lessons additions |
 | `design/explorations/` | Static HTML prototypes, kept as visual reference rather than ported |

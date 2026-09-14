@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const skills = await getCollection('skills');
+// Badge ids are the stable key; display names can change (D15), so resolve
+// the name at render time rather than storing it anywhere.
+const skillName = new Map(skills.map(s => [s.data.id, s.data.name]));
+
+const hexagons = (await getCollection('hexagons'))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+
+<BaseLayout title="Hexagons" description="The Hexagon Activity Library.">
+  <a class="crumb" href="/">&larr; Living Lessons</a>
+  <h1>Hexagons</h1>
+  <p class="lede">
+    {hexagons.length} activities. Each teaches toward 1&ndash;3 badges; those
+    badges are the suggested default, and the teacher can swap them in class (D17).
+  </p>
+
+  <ul class="card-list">
+    {hexagons.map(hex => (
+      <li class="card">
+        <h2><a href={`/hexagons/${hex.data.id}/`}>{hex.data.title}</a></h2>
+        <p class="meta">
+          <span class:list={['chip', hex.data.status === 'field-tested' ? 'chip--tested' : 'chip--draft']}>
+            {hex.data.status}
+          </span>
+          grades {hex.data.grades.join(', ')} &middot;
+          {hex.data.sessions} session{hex.data.sessions === 1 ? '' : 's'} &middot;
+          {hex.data.build_time} &middot;
+          audience: {hex.data.audience}
+        </p>
+        <p class="meta">
+          {hex.data.badges.map(badge => (
+            <span class="chip">{skillName.get(badge.id)} L{badge.level}</span>
+          ))}
+        </p>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

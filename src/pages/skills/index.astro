@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const skills = await getCollection('skills');
+
+// The chart is columnar, left to right in cycle order (D13/stages.md), and
+// `order` is the position within a column (1 = top = easier). This list is not
+// the chart — it just keeps the same reading order so the data is checkable
+// against the real thing.
+const STAGES = ['get-inspired', 'empathize', 'define', 'ideate', 'prototype', 'test', 'share'] as const;
+const GROUPS = ['hand-crafts', 'power-tools', 'automated-fabrication', 'circuit-design', 'media', 'coding', 'computer-foundations'] as const;
+
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+
+const stageColumns = STAGES.map(stage => ({
+  stage,
+  entries: skills.filter(s => s.data.stage === stage).sort(byOrder),
+}));
+const groupColumns = GROUPS.map(group => ({
+  group,
+  wing: skills.find(s => s.data.group === group)?.data.wing,
+  entries: skills.filter(s => s.data.group === group).sort(byOrder),
+}));
+
+const counts = {
+  core: skills.filter(s => s.data.kind === 'core').length,
+  placeholder: skills.filter(s => s.data.kind === 'placeholder').length,
+  tool: skills.filter(s => s.data.kind === 'tool').length,
+  needsReview: skills.filter(s => s.data.status === 'needs-review').length,
+};
+
+const label = (s: string) => s.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+---
+
+<BaseLayout title="Skills" description="Design Immersion skill badges and tool skills.">
+  <a class="crumb" href="/">&larr; Living Lessons</a>
+  <h1>Skills</h1>
+  <p class="lede">
+    {counts.core} core badges, {counts.placeholder} chart placeholders and
+    {counts.tool} tool skills. {counts.needsReview} carry AI-drafted rubric
+    levels awaiting review.
+  </p>
+
+  <h2>Core badges, by stage</h2>
+  {stageColumns.map(column => (
+    <section>
+      <h3>{label(column.stage)}</h3>
+      <ul class="card-list">
+        {column.entries.map(({ data }) => (
+          <li class="card">
+            <h3>
+              {data.name}
+              <span class:list={['chip', `chip--${data.domain}`]}>{data.domain}</span>
+              {data.kind === 'placeholder' && <span class="chip">chart placeholder</span>}
+            </h3>
+            <p>{data.summary}</p>
+            <p class="meta">
+              <code>{data.id}</code> &middot;
+              levels {data.levels_defined.join(', ') || 'none yet'}
+              {data.ai_drafted_levels.length > 0 && (
+                <span class="chip chip--ai">AI draft: {data.ai_drafted_levels.join(', ')}</span>
+              )}
+              {data.pair && <> &middot; bookend twin: <code>{data.pair}</code></>}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <h2>Tool skills, by group</h2>
+  {groupColumns.map(column => (
+    <section>
+      <h3>{label(column.group)} <span class="meta">({column.wing})</span></h3>
+      <ul class="card-list">
+        {column.entries.map(({ data }) => (
+          <li class="card">
+            <h3>{data.name}</h3>
+            <p>{data.summary}</p>
+            <p class="meta">
+              <code>{data.id}</code> &middot;
+              levels {data.levels_defined.join(', ') || 'none yet'}
+              {data.ai_drafted_levels.length > 0 && (
+                <span class="chip chip--ai">AI draft: {data.ai_drafted_levels.join(', ')}</span>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>
