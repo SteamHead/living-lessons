@@ -27,8 +27,7 @@ constraint cards).
 | blue-tape | painter's / masking tape |
 | copper-tape | conductive copper tape |
 | hot-glue-guns | hot glue guns |
-| hot-glue | glue sticks for the gun |
-| glue-sticks | school glue sticks |
+| hot-glue-sticks | glue sticks for the hot glue gun |
 | rulers | rulers |
 | meterstick | meter stick |
 | crayons | crayons |

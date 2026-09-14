@@ -8,6 +8,16 @@ export default defineConfig({
 	// `main` points at this adapter's server entrypoint). Pages are
 	// prerendered static by default and served via the ASSETS binding.
 	// Mirrors steamhead-site-rebuild so both repos share one setup.
+	// Astro 7 defaults `compressHTML` to 'jsx', which strips whitespace between
+	// inline elements. Verified harmless on today's content (no glued words in
+	// any rendered hexagon body), but set to `true` to match the template: the
+	// failure mode is teaching prose projected to a classroom with words run
+	// together, and it fails silently. Drop it if it ever costs anything.
+	compressHTML: true,
+	// NOTE: Astro 7's native Markdown pipeline runs NEITHER remark nor rehype
+	// plugins. We have none, so the fast default is right. If you ever add one,
+	// it will do nothing until you add `@astrojs/markdown-remark` and set
+	// `markdown: { processor: unified() }` — the template hit exactly this.
 	adapter: cloudflare(),
 	// No `site` yet — the production URL for Living Lessons is still open
 	// (docs/decisions.md, "Subdomain/URL for Living Lessons"). Milestone 1

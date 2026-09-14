@@ -15,7 +15,7 @@ sequence:
   before: [hex-makeymakey-inputs]
   after: []
 project_tags: [electronics, arcade, imagination-fair-feeder, cardboard]
-materials: [makeymakey-kits, cardboard, copper-tape, foil, hot-glue, cardboard-cutters, laptops]
+materials: [makeymakey-kits, cardboard, copper-tape, foil, hot-glue-sticks, cardboard-cutters, laptops]
 reflection_default: tier2
 status: draft
 flags: ["AI draft: the D15 canonical Craft Circuits L4 example (MakeyMakey cardboard guitar) expanded to a full hexagon. Review grades, timing, and constraints against classroom reality."]
