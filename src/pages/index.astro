@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const hexagons = await getCollection('hexagons');
+const skills = await getCollection('skills');
+---
+
+<BaseLayout title="Home">
+  <h1>Living Lessons</h1>
+  <p class="lede">
+    Milestone 1 — the content pipeline. These pages read the real markdown
+    libraries at the repo root through zod-validated content collections.
+  </p>
+
+  <ul class="card-list">
+    <li class="card">
+      <h2><a href="/hexagons/">Hexagons</a></h2>
+      <p class="meta">{hexagons.length} activities from <code>hexagons/*.md</code></p>
+    </li>
+    <li class="card">
+      <h2><a href="/skills/">Skills</a></h2>
+      <p class="meta">{skills.length} badges and tool skills from <code>skills/**/*.md</code></p>
+    </li>
+  </ul>
+</BaseLayout>

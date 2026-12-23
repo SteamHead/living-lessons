@@ -1,0 +1,29 @@
+---
+/*
+  BaseLayout.astro — the plain HTML shell for Milestone 1.
+  The projected nav shell (Atlas -> Class Page -> Stage Rail, D21/D27) is a
+  later milestone; this is deliberately just enough to read the content.
+*/
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Living Lessons — SteamHead Design Immersion curriculum.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} — Living Lessons</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

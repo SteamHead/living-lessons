@@ -34,25 +34,40 @@ it will live in Cloudflare D1/R2 behind auth. See `docs/decisions.md` D3–D6.
 
 Astro on Cloudflare Workers, markdown content collections validated by zod —
 mirroring the `steamhead-site-rebuild` repo (the proven template; clone it
-alongside this one). App code lives in its own top-level folder (`app/` or
-`src/`); the content folders (`skills/`, `hexagons/`, `protocols/`, `classes/`,
+alongside this one). App code lives in the top-level **`src/`** (settled in
+M1 — see D30); the content folders (`skills/`, `hexagons/`, `protocols/`, `classes/`,
 `materials/`) are the source of truth, their shapes fixed by each folder's
 `_README.md`. Private/runtime data (badge grants, posts, media) will live in
 Cloudflare D1/R2, never in git (D3) — and is deferred past the first milestones.
 
 **Inherited from the template** — mirror these rather than rediscovering them:
 
-- **Astro 6** with the **`@astrojs/cloudflare`** adapter, deployed as a
+- **Astro 7** with the **`@astrojs/cloudflare` 14** adapter, deployed as a
   **Cloudflare Worker, NOT Cloudflare Pages** — ignore any doc that says Pages.
-- **Node >=22.12 is required** (Astro 6 refuses to build on anything older).
-  Pin it with a `.nvmrc` containing `22`: Cloudflare Workers Builds does not
-  read the `engines` field in `package.json`, so without `.nvmrc` a build can
-  fail on whatever Node version Cloudflare happens to default to.
+  (Both repos moved 6 -> 7 on 2026-09-13; see D31.)
+- **Never pin `vite`.** Astro 7 and adapter 14 need vite ^8. An
+  `overrides: { "vite": "^7" }` left behind by Cloudflare's autoconfig bot
+  breaks the build with a misleading *"Could not find the prerender entry
+  point... likely a bug in Astro"*. It is not a bug in Astro.
+- **Astro 7's Markdown pipeline runs neither remark nor rehype plugins.** We
+  use no plugins, so the fast native default is correct here. Add one and it
+  will silently do nothing until you add `@astrojs/markdown-remark` and set
+  `markdown: { processor: unified() }`.
+- **Node >=22.12 is required.** Pin it with a `.nvmrc` containing `22`:
+  Cloudflare Workers Builds does not read the `engines` field in
+  `package.json`, so without `.nvmrc` a build can fail on whatever Node
+  version Cloudflare happens to default to.
 - **Zod schemas are strict** — a malformed or unknown field fails the build
   instead of publishing broken. The template's `src/content.config.ts` is the
   pattern to copy.
 - **Cloudflare account ID `068bd0bae77f7c068677cd14996466fe`.** `wrangler login`
   can see two accounts — confirm the target account before any deploy.
+- **Deploy auth is a scoped API token, not OAuth** (D32). `wrangler login`
+  grants near-total account access and needs a browser, which a headless box
+  does not have. Use an *Edit Cloudflare Workers* token in
+  `~/.cloudflare-token` (chmod 600, outside the repo) and `source` it before
+  deploying. Run `npx wrangler` from the project directory so it uses the
+  locked version rather than fetching one.
 - Design tokens for this repo come from **`design/tokens.css`**. (The template
   uses `src/styles/global.css`; that path does not apply here.)
 

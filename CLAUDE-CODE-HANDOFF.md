@@ -15,6 +15,25 @@ possible slice that proves the pipeline, then growing toward the designed
 screens. The look and interactions are already prototyped in
 `design/explorations/`.
 
+## STATUS: Milestone 1 is COMPLETE (2026-09-13)
+
+All five acceptance criteria below pass. The work is on branch
+`milestone-1-content-pipeline` (two commits, unpushed, `main` untouched),
+deployed to https://living-lessons.james-068.workers.dev. Implementation
+choices made along the way are logged as D30; the Astro 7 move as D31; deploy
+credentials as D32. **Milestone 2 has not been scoped** — that is James's next
+call, and the "explicitly NOT in milestone 1" list below is the menu it comes
+from. The rest of this file is kept as written, as the record of what M1 was.
+
+Open items carried out of M1:
+- The branch needs James's review and merge.
+- `batteries` is a vague material id (AA packs for boards, distinct from
+  `coin-batteries`). Renaming to `battery-packs` would touch four hexagons.
+- First hexagon body image will exercise a path never yet tested: content
+  lives outside `src/`, so relative `![](media/...)` links through the content
+  layer are unverified. `hexagons/media/hex-simple-circuits/` has two files
+  waiting and no markdown references them yet.
+
 ## Milestone 1 — prove the content pipeline (do ONLY this first)
 
 **Goal:** an Astro site on the Cloudflare Workers stack that reads the real
@@ -56,8 +75,9 @@ the point of M1 is to de-risk the stack, not to look finished.
 
 ## Repo layout rule (important)
 
-App code goes in its own top-level folder (**`app/`** or `src/` per the Astro
-convention you choose) so the content libraries stay clean and independently
+App code goes in its own top-level folder — settled in M1 as **`src/`** (D30),
+so this is now a statement of fact rather than a choice — so the content
+libraries stay clean and independently
 forkable (the curriculum is CC BY 4.0 and a teacher elsewhere should be able to
 copy `hexagons/` etc. without dragging app code). Do NOT scatter app files among
 the content folders. The content folders — `skills/`, `hexagons/`, `protocols/`,

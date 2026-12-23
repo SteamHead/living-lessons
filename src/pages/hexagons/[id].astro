@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async () => {
+  const hexagons = await getCollection('hexagons');
+  // Route on the frontmatter id, not the filename — the id is what class
+  // completion records reference (D21), so it is the one that must stay stable.
+  return hexagons.map(hex => ({ params: { id: hex.data.id }, props: { hex } }));
+}) satisfies GetStaticPaths;
+
+const { hex } = Astro.props;
+const { Content } = await render(hex);
+
+const skills = await getCollection('skills');
+const skill = new Map(skills.map(s => [s.data.id, s.data]));
+const d = hex.data;
+---
+
+<BaseLayout title={d.title} description={`Hexagon activity: ${d.title}`}>
+  <a class="crumb" href="/hexagons/">&larr; Hexagons</a>
+  <h1>{d.title}</h1>
+  <p class="lede">
+    <span class:list={['chip', d.status === 'field-tested' ? 'chip--tested' : 'chip--draft']}>{d.status}</span>
+    <code>{d.id}</code>{d.legacy_number && <> &middot; printed sheet #{d.legacy_number}</>}
+  </p>
+
+  <h2>Badges</h2>
+  <p class="meta">Suggested defaults — swappable in class (D17).</p>
+  <table>
+    <thead><tr><th>Badge</th><th>Level</th><th>Rubric status</th></tr></thead>
+    <tbody>
+      {d.badges.map(badge => {
+        const s = skill.get(badge.id);
+        return (
+          <tr>
+            <td>{s?.name ?? badge.id} <span class="meta"><code>{badge.id}</code></span></td>
+            <td>L{badge.level}</td>
+            <td>
+              {s?.ai_drafted_levels.includes(badge.level)
+                ? <span class="chip chip--ai">AI draft — review</span>
+                : <span class="meta">canonical</span>}
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+
+  <h2>At a glance</h2>
+  <table>
+    <tbody>
+      <tr><th>Grades</th><td>{d.grades.join(', ')}</td></tr>
+      <tr><th>Audience</th><td>{d.audience}</td></tr>
+      <tr><th>Sessions</th><td>{d.sessions}</td></tr>
+      <tr><th>Build time</th><td>{d.build_time}</td></tr>
+      <tr><th>Materials</th><td>{d.materials.join(', ') || '—'}</td></tr>
+      <tr><th>Reflection default</th><td>{d.reflection_default}</td></tr>
+      <tr><th>Project tags</th><td>{d.project_tags.join(', ') || '—'}</td></tr>
+      {d.sequence.before.length > 0 && (
+        <tr><th>Comes after</th><td>{d.sequence.before.map((id, i) => (
+          <Fragment>{i > 0 && ', '}<a href={`/hexagons/${id}/`}>{id}</a></Fragment>
+        ))}</td></tr>
+      )}
+      {d.sequence.after.length > 0 && (
+        <tr><th>Leads to</th><td>{d.sequence.after.map((id, i) => (
+          <Fragment>{i > 0 && ', '}<a href={`/hexagons/${id}/`}>{id}</a></Fragment>
+        ))}</td></tr>
+      )}
+      <tr><th>Source</th><td>{d.source}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Activity</h2>
+  <div class="prose"><Content /></div>
+
+  {/*
+    skills_touched and flags are teacher-only (The Living Studio, D16) and are
+    shown here only because Milestone 1 has one audience: whoever is checking
+    that the pipeline reads the file correctly. The real split lands with the
+    Living Lessons / Living Studio screens.
+  */}
+  <h2>Teacher notes</h2>
+  <table>
+    <tbody>
+      <tr>
+        <th>Skills touched</th>
+        <td class="meta">
+          {d.skills_touched.map(id => skill.get(id)?.name ?? id).join(', ') || '—'}
+          <br />No chart effect — badges are the only chart-driving mechanism (D16).
+        </td>
+      </tr>
+      {d.flags.length > 0 && (
+        <tr><th>Flags</th><td><ul>{d.flags.map(flag => <li class="meta">{flag}</li>)}</ul></td></tr>
+      )}
+    </tbody>
+  </table>
+</BaseLayout>
