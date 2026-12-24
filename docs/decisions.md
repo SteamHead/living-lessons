@@ -141,13 +141,13 @@ Two traps found on the way, both now recorded in CLAUDE.md:
 Practical shape: token in `~/.cloudflare-token`, `chmod 600`, outside the repo, `source`d before a deploy; `CLOUDFLARE_ACCOUNT_ID` set to the account in that same file. This also removes the headless problem — OAuth needs a browser on the machine running wrangler, and SteamHead's dev box is reached over SSH, so the login callback to `localhost:8976` never arrives without an SSH tunnel.
 Related habit: run `npx wrangler` from inside the project. From a home directory there is no lockfile, so npx resolves and downloads from the registry live, which is the easiest way to eat a bad package.
 
-## D33 — Screen lines: what the class sees is separate from what the teacher reads (PROPOSED, 2026-12-24)
+## D33 — Screen lines: what the class sees is separate from what the teacher reads (DECIDED by James, 2026-12-24)
 Hook and Mini-Lesson are written to the teacher ("Hand out the caddies and step back"), so projecting them would put stage directions on the wall. Each now opens with a short quote block, the **screen line**, which is projected; the rest of the section becomes teacher notes, opened with the N key. Rejected: projecting the full paragraph (too much text for the back row) and keeping the lines in app code (curriculum would live in two places). The first set, 23 hexagons, is AI-drafted from each file's own words and flagged for James's review. Convention: `hexagons/_README.md`.
 
-## D34 — Until D1 exists, class records live in the browser with a backup file (PROPOSED, 2026-12-24)
+## D34 — Until D1 exists, class records live in the browser with a backup file (DECIDED by James, 2026-12-24)
 D21 puts badge grants in Cloudflare D1. That needs a database and sign-in, and classes resume in January. So Milestone 2 stores the same facts (class id, hexagon id, date, badges as taught) in the classroom computer's browser, with "Save a copy" and "Load a copy". **The cost: a record is on one computer only, and clearing browser data erases it.** Loading merges by lesson id and never overwrites, so two computers can be combined and nothing is lost when D1 arrives. Only `src/lib/records.ts` knows where records live. There are no free-text fields, so no child's name can be typed in (D6).
 
-## D35 — One codebase, two builds: public and classroom (PROPOSED, 2026-12-24)
+## D35 — One codebase, two builds: public and classroom (DECIDED by James, 2026-12-24)
 `npm run build` makes the public site: only classes marked `public: true`, plus an invented sample class that visitors can play with. `npm run build:classroom` includes every class file. This makes D5's public flag a property of what is published, not a setting that could fail open. The classroom build should sit behind Cloudflare Access (D9); if it is ever reached without it, a visitor sees class nicknames, schools and grades already in this public repo, and no records.
 
 ## D36 — Addresses and class names (DECIDED by James, 2026-12-24)
