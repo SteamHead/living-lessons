@@ -51,6 +51,14 @@ constraint cards).
 | laptops | student laptops |
 | control-worksheets | printed control-practice worksheets |
 | box-templates | printed box nets / fold templates |
+| marbles | marbles and other small things that roll |
+| modeling-clay | soft modeling clay |
+| cups | disposable or reused cups |
+| dc-motors | small battery-powered motors, geared or plain, with wires attached |
+| motor-wheels | wheels that push onto a geared motor |
+| motor-fans | small plastic fans that push onto a motor shaft |
+| battery-holders | AAA battery holders with wires, batteries included — packs for boards are `batteries` |
+| zip-ties | zip ties |
 | metal-objects | assorted conductive test objects |
 | black-fabric | black fabric (backdrop / craft) |
 | constraint-cards | printed design-constraint cards (James-owned; printable PDF TBD) |
