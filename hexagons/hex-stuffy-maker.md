@@ -44,8 +44,7 @@ about their own.
 Fold a sheet in half, draw a simple shape, and cut through both layers. Open
 your hands: the front and back match exactly. Tape around the edge, leave a
 gap, push in paper scraps, close the gap. Micro-tip: big round shapes stuff
-easily; skinny legs and tails tear, so tape those on afterward. Printable:
-[station poster and two starter shapes, 4 pages](https://files.steamhead.space/living-lessons/stuffy-maker.pdf). Print at 100%.
+easily; skinny legs and tails tear, so tape those on afterward.
 
 ## The Challenge
 

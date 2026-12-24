@@ -46,8 +46,7 @@ back and it goes. Going backwards? Swap the two motor wires. Show the build
 order: zip-tie the motor tightly under the base, push on the wheel, add a
 cardboard skid, tape the battery holder on top. Safety, out loud: the bare
 ends of the red and black wires never touch each other, because the battery
-gets hot. Printable:
-[station poster and mission cards, 3 pages](https://files.steamhead.space/living-lessons/stuffy-shuttle.pdf). Print at 100%.
+gets hot.
 
 ## The Challenge
 

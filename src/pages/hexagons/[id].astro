@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
+import { printables } from '../../lib/printables';
 import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths = (async () => {
@@ -27,6 +28,7 @@ const d = hex.data;
   </p>
 
   <p><a href={`/teach/${d.id}/`}><strong>Show this lesson on the big screen &rarr;</strong></a></p>
+  {printables[d.id] && <p><a href={`/print/${d.id}/`}><strong>Print the handouts &rarr;</strong></a></p>}
 
   <h2>Badges</h2>
   <p class="meta">Suggested defaults — swappable in class (D17).</p>

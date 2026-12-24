@@ -43,8 +43,7 @@ marble, same height, longer ride. Today the wall belongs to them.
 Lay a flat strip across two hands and set a marble on it: it flops. Fold the
 long sides up into a U and try again. Then tape one ramp to the wall, and ask
 which will be slower, steep or gentle. Micro-tip: when a marble jumps off at a
-turn, add a little paper wall there. Printable:
-[station poster, lab cards and community board, 4 pages](https://files.steamhead.space/living-lessons/marble-run-wall.pdf). Print at 100%.
+turn, add a little paper wall there.
 
 ## The Challenge
 

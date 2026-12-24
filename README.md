@@ -18,6 +18,7 @@ chart fill in. See [CLAUDE-CODE-HANDOFF.md](CLAUDE-CODE-HANDOFF.md).
 |---|---|
 | `materials/` | Canonical ids for physical materials referenced by hexagons. [Registry](materials/_README.md). |
 | `protocols/` | Reusable classroom methods (sharing, feedback, grouping) referenced by lessons. [Schema](protocols/_README.md). |
+| `printables/` | Handouts for lessons, as web pages to print. [Rules](printables/_README.md). |
 | `guides/` | Human-facing how-tos: writing hexagons, the git workflow, reviewing AI drafts, Claude Code setup, glossary. |
 | `hexagons/` | Hexagon Activity Library: reusable classroom activities that grant 1-3 skill badges each. [Schema](hexagons/_README.md). |
 | `skills/` | 50 canonical skill files: 22 core badges, 2 chart placeholders, 26 tool skills — each with a 5-level depth ladder. [Start here](skills/_README.md). |

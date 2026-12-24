@@ -44,8 +44,7 @@ until someone offers something that surprises you.
 Hold up a net, the flat shape a box makes when you unfold it. Count the
 squares together, then fold it into a cube. Show the other shapes the same
 way: a tube, a pyramid, a triangle roof. Micro-tip: fold every line first,
-then tape. Printable:
-[station poster and shape nets, 3 pages](https://files.steamhead.space/living-lessons/future-city.pdf). Print at 100%.
+then tape.
 
 ## The Challenge
 

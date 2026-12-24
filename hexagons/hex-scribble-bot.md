@@ -44,8 +44,7 @@ Spin a motor with a bare fan: smooth. Stick a small weight to one side and
 spin it again: it shakes. That shake is vibration, the same thing a phone does
 when it buzzes. Then trace the loop together: battery, wire, motor, wire,
 battery. Safety, out loud: hair and fingers stay away from the spinning fan,
-and the two bare wire ends never touch each other. Printable:
-[station poster, 2 pages](https://files.steamhead.space/living-lessons/scribble-bot.pdf). Print at 100%.
+and the two bare wire ends never touch each other.
 
 ## The Challenge
 
