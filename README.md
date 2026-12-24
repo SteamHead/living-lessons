@@ -8,8 +8,9 @@ each class learns over a school year.
 
 **Status: implementation underway.** The curriculum data and planning documents
 here are canonical and continue to grow. Application code began with the Claude
-Code handoff (D25); the first milestone proves the content pipeline rather than
-any visible UI. See [CLAUDE-CODE-HANDOFF.md](CLAUDE-CODE-HANDOFF.md).
+Code handoff (D25). Milestone 1 proved the content pipeline; Milestone 2 is the
+classroom version: pick a class, project a lesson, award badges, watch the
+chart fill in. See [CLAUDE-CODE-HANDOFF.md](CLAUDE-CODE-HANDOFF.md).
 
 ## Contents
 
@@ -21,7 +22,8 @@ any visible UI. See [CLAUDE-CODE-HANDOFF.md](CLAUDE-CODE-HANDOFF.md).
 | `hexagons/` | Hexagon Activity Library: reusable classroom activities that grant 1-3 skill badges each. [Schema](hexagons/_README.md). |
 | `skills/` | 50 canonical skill files: 22 core badges, 2 chart placeholders, 26 tool skills — each with a 5-level depth ladder. [Start here](skills/_README.md). |
 | `classes/` | Class identity: one file per class per year, authored by hand a few times a year. [Schema](classes/_README.md). Class *activity* lives in the database instead — the write-path rule is D21. |
-| `src/` | The Astro app: content-collection schemas, layouts, and routes. Astro on a Cloudflare Worker, mirroring `steamhead-site-rebuild`. `npm install && npm run dev`. |
+| `src/` | The Astro app: the projected lesson screen, class pages and Atlas, plus the content schemas. Astro on a Cloudflare Worker, mirroring `steamhead-site-rebuild`. `npm install && npm run dev` (add `:classroom` to see real classes). How to teach with it: [guide](guides/teaching-with-living-lessons.md). |
+| `tests/` | Checks on the lesson parser and the class-record rules. `npm test`. |
 | `design/design-brief.md` | Design brief for the projected interface |
 | `design/tokens.css` | SteamHead brand tokens + provisional Living Lessons additions |
 | `design/explorations/` | Static HTML prototypes, kept as visual reference rather than ported |

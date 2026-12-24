@@ -157,4 +157,48 @@ const hexagons = defineCollection({
 	}),
 });
 
-export const collections = { skills, hexagons };
+// ---------------------------------------------------------------------------
+// protocols/ — reusable classroom methods. Schema: protocols/_README.md
+// ---------------------------------------------------------------------------
+const protocols = defineCollection({
+	loader: library('./protocols'),
+	schema: z.object({
+		id:         z.string(),
+		title:      z.string(),
+		kind:       z.enum(['sharing', 'feedback', 'grouping', 'reflection']),
+		phases:     z.array(z.string()).min(1),
+		group_size: z.enum(['solo', 'pairs', 'small-groups', 'whole-class', 'stations']),
+		time:       z.string(),
+		prep:       z.enum(['none', 'low', 'medium']),
+		grades:     z.array(z.string()).min(1),
+		noise:      z.enum(['quiet', 'medium', 'loud']),
+		source:     z.string(),
+		flags:      z.array(z.string()).default([]),
+	}).strict(),
+});
+
+// ---------------------------------------------------------------------------
+// classes/ — class identity cards (D21). Schema: classes/_README.md
+// ---------------------------------------------------------------------------
+const classes = defineCollection({
+	loader: library('./classes'),
+	schema: z.object({
+		// The join key to everything recorded about a class. Stable forever.
+		id:      z.string().regex(/^[a-z0-9-]+$/),
+		name:    z.string(),
+		school:  z.string(),
+		city:    z.string(),
+		country: z.string().length(2),
+		lat:     z.number().min(-90).max(90),
+		lng:     z.number().min(-180).max(180),
+		year:    z.string().regex(/^\d{4}-\d{2}$/),
+		grade:   z.string(),
+		status:  z.enum(['active', 'archived']),
+		// D5: false keeps the class off the public site entirely.
+		public:  z.boolean(),
+		blurb:   z.string(),
+		flags:   z.array(z.string()).default([]),
+	}).strict(),
+});
+
+export const collections = { skills, hexagons, protocols, classes };

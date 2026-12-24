@@ -1,0 +1,159 @@
+---
+/* The Stage Rail (D18): one hexagon, projected. Slides come from lib/lesson.ts. */
+import StageLayout from '../../layouts/StageLayout.astro';
+import { getCollection } from 'astro:content';
+import { PHASES, blocks, buildLesson, sections } from '../../lib/lesson';
+import { getClasses, getSkills, inlineJson } from '../../lib/catalog';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async () =>
+  (await getCollection('hexagons')).map(hex => ({ params: { id: hex.data.id }, props: { hex } }))
+) satisfies GetStaticPaths;
+
+const { hex } = Astro.props;
+const d = hex.data;
+const protocols = (await getCollection('protocols')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const lesson = buildLesson(hex.body ?? '', {
+  buildTime: d.build_time,
+  sessions: d.sessions,
+  protocolIds: protocols.map(p => p.data.id),
+  protocolTitle: id => protocols.find(p => p.data.id === id)!.data.title,
+});
+const shareWith = lesson.protocol ?? 'partner-share';
+const skills = await getSkills();
+const classes = await getClasses();
+
+// Curriculum images sit beside the markdown, outside src/, so they go through
+// Vite here rather than through Astro's own markdown image handling.
+const images = import.meta.glob<string>('../../../hexagons/media/**/*.{jpg,jpeg,png,webp,gif,svg}', { eager: true, query: '?url', import: 'default' });
+const imageUrl = (src: string) => {
+  const url = images[`../../../hexagons/${src}`];
+  if (!url) throw new Error(`${d.id}: image "${src}" is not in hexagons/media/`);
+  return url;
+};
+
+// Short lines are set larger: fewer words, further back they carry.
+const fit = (text = '') => (text.length > 110 ? 'long' : text.length <= 60 ? 'big' : undefined);
+const TIERS = ['Whole class', 'With a partner', 'On your own'];
+const defaultTier = Number(d.reflection_default.slice(-1)) - 1;
+const data = {
+  hex: { id: d.id, title: d.title, badges: d.badges, evidence: lesson.evidence, sessions: d.sessions, touched: d.skills_touched },
+  minutes: lesson.minutes,
+  skills,
+  classes: classes.map(c => ({ id: c.id, name: c.name })),
+};
+---
+
+<StageLayout title={d.title} screen="teach">
+  <header class="bar">
+    <a class="exit" id="exit" href="/">← <span id="exit-name">Classes</span></a>
+    <h1>{d.title}</h1>
+    {d.sessions > 1 && (
+      <div class="tabs" id="sessions" role="group" aria-label="Session">
+        {Array.from({ length: d.sessions }, (_, i) => <button data-n={i + 1}>Session {i + 1}</button>)}
+      </div>
+    )}
+    <div class="timer" id="timer">
+      <output id="clock" aria-label="Time left"></output>
+      <button id="t-go">Start</button>
+      <button id="t-more" aria-label="Add one minute">+1</button>
+      <button id="t-reset" aria-label="Reset timer">↺</button>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Lesson phases">
+    {PHASES.map(p => (
+      <button class={`stop ${p.domain}`} data-phase={p.name}>
+        <span class="hex">{p.name}</span><span class="dots" aria-hidden="true"></span>
+      </button>
+    ))}
+  </nav>
+
+  <main id="stage">
+    {lesson.slides.map(s => (
+      <section class:list={['slide', s.kind]} data-phase={s.phase} data-session={s.session} hidden>
+        {s.kind === 'text' && (<>
+          <p class="eyebrow">{s.eyebrow}</p>
+          <h2 class={fit(s.headline)} set:html={s.headline} />
+          {s.lede && <p class="lede" set:html={s.lede} />}
+        </>)}
+
+        {s.kind === 'goal' && (<>
+          <p class="eyebrow">{s.eyebrow}</p>
+          <h2 class={fit(s.headline)} set:html={s.headline} />
+        </>)}
+
+        {s.kind === 'rules' && (
+          <div class="pair">
+            <div class="card"><h2>It has to</h2><ul>{s.requirements!.map(r => <li set:html={r} />)}</ul></div>
+            <div class="card"><h2>The limits</h2><ul>{s.constraints!.map(c => <li set:html={c} />)}</ul></div>
+          </div>
+        )}
+
+        {s.kind === 'build' && (
+          <div class="pair build">
+            <div class="bigclock"><output class="bigtime"></output><button class="primary t-go">Start</button></div>
+            <div class="card"><h2>Is yours done?</h2><ul>{s.requirements!.map(r => <li set:html={r} />)}</ul></div>
+          </div>
+        )}
+
+        {s.kind === 'media' && (s.media!.video
+          ? <p class="lede"><a href={s.media!.src} target="_blank" rel="noopener">Play the video: {s.media!.src.replace(/^https?:\/\/(www\.)?/, '')}</a></p>
+          : <figure><img src={imageUrl(s.media!.src)} alt={s.media!.alt} /><figcaption>{s.media!.alt}</figcaption></figure>
+        )}
+
+        {s.kind === 'reflect' && (<>
+          <div class="tabs" data-tabs>
+            {TIERS.map((t, i) => <button data-tab={i} aria-pressed={i === defaultTier ? 'true' : 'false'}>{t}</button>)}
+          </div>
+          {s.tiers!.map((t, i) => <h2 class="long" data-panel={i} hidden={i !== defaultTier} set:html={t} />)}
+        </>)}
+
+        {s.kind === 'close' && (<>
+          <h2>What did we show today?</h2>
+          <ul class="awards" id="awards"></ul>
+          <div class="closebar"><button class="primary" id="save"></button><p id="save-note" role="status"></p></div>
+        </>)}
+
+        {s.kind === 'share' && (<>
+          <div class="tabs" data-tabs>
+            {protocols.map(p => <button data-tab={p.data.id} aria-pressed={p.data.id === shareWith ? 'true' : 'false'}>{p.data.title}</button>)}
+          </div>
+          {protocols.map(p => {
+            const part = sections(p.body ?? '');
+            return (
+              <div data-panel={p.data.id} hidden={p.data.id !== shareWith}>
+                <div class="card steps"><Fragment set:html={blocks(part['Steps'])} /></div>
+                <template data-notes={p.data.title} set:html={blocks(`${part['Teacher moves']}\n\n${p.data.time}. ${part['Make it smaller / bigger']}`)} />
+              </div>
+            );
+          })}
+        </>)}
+
+        {s.notes.length > 0 && <template class="notes">{s.notes.map(n => <><h3>{n.label}</h3><Fragment set:html={n.html} /></>)}</template>}
+      </section>
+    ))}
+  </main>
+
+  <aside id="notes" class="notes-panel" aria-label="Teacher notes" hidden></aside>
+
+  <footer class="controls">
+    <button id="notes-btn" aria-expanded="false" aria-controls="notes">Teacher notes <kbd>N</kbd></button>
+    <button id="full-btn">Full screen <kbd>F</kbd></button>
+    <span class="spacer"></span>
+    <button id="prev" aria-label="Previous slide">←</button>
+    <button id="next" class="primary" aria-label="Next slide">Next →</button>
+  </footer>
+
+  <dialog id="swap" aria-labelledby="swap-title">
+    <form method="dialog">
+      <h2 id="swap-title">Choose a badge</h2>
+      <div id="swap-skills"></div>
+      <div class="levels"><div id="swap-levels" class="tabs" role="group" aria-label="Level"></div><p id="swap-line"></p></div>
+      <div class="closebar"><button class="primary" value="use">Use this badge</button><button value="cancel">Cancel</button></div>
+    </form>
+  </dialog>
+
+  <script type="application/json" id="data" set:html={inlineJson(data)} />
+  <script>import '../../client/teach';</script>
+</StageLayout>

@@ -1,26 +1,60 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+/* The front door. The Atlas (D26, D27) for the story of where we've taught,
+   and the classes underneath it, one click away, for walking in at 10:42. */
+import StageLayout from '../layouts/StageLayout.astro';
+import { getClasses, inlineJson } from '../lib/catalog';
+import mapUrl from '../../design/atlas/atlas-map-pacific.svg?url';
+import places from '../../design/atlas/places.json';
 
-const hexagons = await getCollection('hexagons');
-const skills = await getCollection('skills');
+const classes = await getClasses();
+const gradeOrder = (g: string) => (g === 'K' ? 0 : Number(g));
+const active = classes.filter(c => c.status === 'active')
+  .sort((a, b) => b.year.localeCompare(a.year) || a.school.localeCompare(b.school) || gradeOrder(a.grade) - gradeOrder(b.grade));
+// One row per school and year; the newest year comes first.
+const rows = [...new Set(active.map(c => `${c.school}|${c.year}`))].map(key => {
+  const list = active.filter(c => `${c.school}|${c.year}` === key);
+  return { school: list[0].school, year: list[0].year, list };
+});
+
+const taught = places.cities.filter(c => c.status === 'taught').map(c => ({ city: c.name, lat: c.lat, lng: c.lng }));
+const pins = new Map(taught.map(c => [c.city, { ...c, classes: [] as { id: string; name: string; school: string; year: string }[] }]));
+for (const c of classes.filter(c => !c.demo)) {
+  if (!pins.has(c.city)) pins.set(c.city, { city: c.city, lat: c.lat, lng: c.lng, classes: [] });
+  pins.get(c.city)!.classes.push({ id: c.id, name: c.name, school: c.school, year: c.year });
+}
+const data = { pins: [...pins.values()] };
 ---
 
-<BaseLayout title="Home">
-  <h1>Living Lessons</h1>
-  <p class="lede">
-    Milestone 1 — the content pipeline. These pages read the real markdown
-    libraries at the repo root through zod-validated content collections.
-  </p>
-
-  <ul class="card-list">
-    <li class="card">
-      <h2><a href="/hexagons/">Hexagons</a></h2>
-      <p class="meta">{hexagons.length} activities from <code>hexagons/*.md</code></p>
-    </li>
-    <li class="card">
-      <h2><a href="/skills/">Skills</a></h2>
-      <p class="meta">{skills.length} badges and tool skills from <code>skills/**/*.md</code></p>
-    </li>
-  </ul>
-</BaseLayout>
+<StageLayout title="Choose a class" screen="atlas">
+  <header class="bar">
+    <h1>Living Lessons</h1>
+    <p class="where">Where SteamHead has taught</p>
+    <nav><a href="/hexagons/">Lesson library</a><a href="/skills/">Skills</a></nav>
+  </header>
+  <main>
+    <div class="map" id="map" style={`--rows:${rows.length}`}>
+      <img id="basemap" src={mapUrl} alt="World map with the places SteamHead has taught in yellow" />
+      <div id="pins"></div>
+      <button id="whole" hidden>↺ Whole world</button>
+      <div class="flyout" id="flyout" hidden></div>
+    </div>
+    <section class="doors" aria-label="Classes">
+      {rows.map(r => (
+        <div class="door-row">
+          <h2>{r.school}{r.year && <small>{r.year}</small>}</h2>
+          <div class="doors-list">
+            {r.list.map(c => <a class="door" href={`/class/${c.id}/`}><b>{c.grade}</b><span>{c.name}</span></a>)}
+          </div>
+          {r.list[0].demo && <p>{r.list[0].blurb}</p>}
+        </div>
+      ))}
+    </section>
+    <p class="credit">
+      Made by <a href="https://steamhead.space">SteamHead</a>. Lessons are
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: copy them, change them, share them the same way.
+      <a href="https://github.com/SteamHead/living-lessons">Source on GitHub</a>.
+    </p>
+  </main>
+  <script type="application/json" id="data" set:html={inlineJson(data)} />
+  <script>import '../client/atlas';</script>
+</StageLayout>

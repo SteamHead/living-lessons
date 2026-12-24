@@ -1,0 +1,26 @@
+---
+/*
+  StageLayout — the shell for everything projected to a class.
+  Fonts are bundled with the site, not fetched from Google, so the screen looks
+  right on a school network that blocks or loses the outside internet.
+*/
+import '@fontsource/varela-round';
+import '@fontsource-variable/montserrat';
+import '../styles/stage.css';
+
+interface Props { title: string; description?: string; screen: string }
+const { title, screen, description = 'Living Lessons: a projected way to teach and remember makerspace classes, by SteamHead.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Living Lessons</title>
+    <meta name="description" content={description} />
+  </head>
+  <body class={screen}>
+    <slot />
+  </body>
+</html>

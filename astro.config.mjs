@@ -19,6 +19,12 @@ export default defineConfig({
 	// it will do nothing until you add `@astrojs/markdown-remark` and set
 	// `markdown: { processor: unified() }` — the template hit exactly this.
 	adapter: cloudflare(),
+	vite: {
+		// One codebase, two builds (docs/changelog-2026-12-24.md):
+		//   npm run build            -> public: only `public: true` classes + a sample class
+		//   npm run build:classroom  -> every class file, for the teacher's own site
+		define: { __CLASSROOM__: JSON.stringify(process.env.LL_SITE === 'classroom') },
+	},
 	// No `site` yet — the production URL for Living Lessons is still open
 	// (docs/decisions.md, "Subdomain/URL for Living Lessons"). Milestone 1
 	// ships to a workers.dev preview URL.

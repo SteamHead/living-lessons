@@ -1,0 +1,93 @@
+---
+/* Class Page (D21): the skill chart above, the class journal below. Identity
+   is baked in at build time; everything the class has done is drawn in the
+   browser from this device's records. */
+import StageLayout from '../../layouts/StageLayout.astro';
+import { getCollection } from 'astro:content';
+import { STAGES, WINGS, getClasses, getSkills, inlineJson } from '../../lib/catalog';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async () =>
+  (await getClasses()).map(c => ({ params: { id: c.id }, props: { c } }))
+) satisfies GetStaticPaths;
+
+const { c } = Astro.props;
+const skills = await getSkills();
+const hexagons = (await getCollection('hexagons'))
+  .filter(h => h.data.status !== 'retired')
+  .sort((a, b) => a.data.title.localeCompare(b.data.title))
+  .map(({ data: d }) => ({ id: d.id, title: d.title, grades: d.grades, sessions: d.sessions, time: d.build_time, badges: d.badges }));
+const data = { classId: c.id, grade: c.grade, demo: c.demo, skills, hexagons };
+const where = c.demo ? 'Sample class' : `${c.school} · ${c.year}`;
+---
+
+<StageLayout title={c.name} screen="class">
+  <header class="bar">
+    <a class="exit" href="/">← Classes</a>
+    <h1>{c.name}</h1>
+    <p class="where">{where}</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="chart-h">
+      <div class="chart-head">
+        <h2 id="chart-h">What our class can do</h2>
+        <p class="key"><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span> how deep we've gone <b class="times">×3</b> times we've practiced</p>
+      </div>
+      <div class="chart">
+        {STAGES.map(stage => (
+          <div class="column">
+            <h3>{stage.name}</h3>
+            {skills.filter(s => s.stage === stage.id).map(s => <button class={`badge ${s.domain}`} data-skill={s.id}></button>)}
+            {stage.id === 'prototype' && WINGS.map(w => (
+              <button class="wing-btn" data-wing={w.id} aria-expanded="false" aria-controls={`wing-${w.id}`}>{w.name}<span></span></button>
+            ))}
+          </div>
+        ))}
+      </div>
+      {WINGS.map(w => (
+        <div class="wing" id={`wing-${w.id}`} data-wing-panel={w.id}>
+          <h3>{w.name}</h3>
+          <div class="wing-badges">
+            {skills.filter(s => s.wing === w.id).map(s => <button class={`badge ${s.domain}`} data-skill={s.id}></button>)}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="journal-h">
+      <div class="chart-head">
+        <h2 id="journal-h">Class journal</h2>
+        <div class="count"><button id="fewer" aria-label="One session fewer">−</button><span id="count"></span><button id="more" aria-label="One session more">+</button></div>
+      </div>
+      <ol class="journal" id="journal"></ol>
+      <p class="undo" id="undo" role="status"></p>
+    </section>
+
+    <section class="backup" aria-labelledby="backup-h">
+      <h2 id="backup-h">Keep a copy</h2>
+      <p>This class's record lives in this browser, on this computer. Save a copy after each teaching day. Loading a copy adds what's missing and never erases anything.</p>
+      <div class="closebar">
+        <button id="save-copy">Save a copy</button>
+        <label class="button">Load a copy<input type="file" id="load-copy" accept="application/json,.json" /></label>
+        {c.demo && <button id="reset">Start the sample over</button>}
+        <p id="backup-note" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="card" aria-labelledby="card-h"><form method="dialog">
+    <h2 id="card-h"></h2><p id="card-sum"></p><ol class="ladder" id="card-levels"></ol>
+    <div class="closebar"><button class="primary">Close</button></div>
+  </form></dialog>
+
+  <dialog id="picker" aria-labelledby="picker-h"><form method="dialog">
+    <div class="chart-head"><h2 id="picker-h">Choose a lesson</h2>
+      <label class="check"><input type="checkbox" id="fits" checked /> Only grade {c.grade}</label></div>
+    <ul class="picks" id="picks"></ul>
+    <div class="closebar"><button>Close</button></div>
+  </form></dialog>
+
+  <script type="application/json" id="data" set:html={inlineJson(data)} />
+  <script>import '../../client/class';</script>
+</StageLayout>
