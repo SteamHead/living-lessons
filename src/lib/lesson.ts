@@ -51,6 +51,12 @@ export interface Lesson {
 	minutes: number;
 }
 
+/** The grades a class covers: "3" -> [3]; a mixed group "K-2" -> [K, 1, 2]. */
+export function gradesIn(grade: string): string[] {
+	const [from, to = from] = grade.split('-').map(g => (g === 'K' ? 0 : Number(g)));
+	return Array.from({ length: to - from + 1 }, (_, i) => (from + i === 0 ? 'K' : String(from + i)));
+}
+
 export const PHASES: { name: Phase; domain: 'heart' | 'head' | 'hand' }[] = [
 	{ name: 'Inspire', domain: 'heart' },
 	{ name: 'Explore', domain: 'heart' },

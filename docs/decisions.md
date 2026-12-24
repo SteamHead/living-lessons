@@ -150,6 +150,10 @@ D21 puts badge grants in Cloudflare D1. That needs a database and sign-in, and c
 ## D35 — One codebase, two builds: public and classroom (PROPOSED, 2026-12-24)
 `npm run build` makes the public site: only classes marked `public: true`, plus an invented sample class that visitors can play with. `npm run build:classroom` includes every class file. This makes D5's public flag a property of what is published, not a setting that could fail open. The classroom build should sit behind Cloudflare Access (D9); if it is ever reached without it, a visitor sees class nicknames, schools and grades already in this public repo, and no records.
 
+## D36 — Addresses and class names (DECIDED by James, 2026-12-24)
+**Addresses:** the public site is `sessions.steamhead.space`; the classroom site is `classroom.steamhead.space`. Browser records (D34) are tied to the address, so the classroom one must not change once teaching starts.
+**Class names:** Sunset has several classes per grade, so ids and names carry a section letter in weekly timetable order (`sunset-g2a-2026`, "Grade 2A Makers"). Mixed or specialist groups get neutral names ("Thursday Makers 1"), because this repo is public. Rules: `classes/_README.md`.
+
 ## Open questions (carried forward)
 - How many HHH skills appear on a class chart at once — all badges, or domain view that zooms into badges.
 - Which face-blur tool goes in the pipeline.
@@ -157,7 +161,6 @@ D21 puts badge grants in Cloudflare D1. That needs a database and sign-in, and c
 - Exact auth mechanism (Cloudflare Access vs app-level accounts) — depends on how families access class pages.
 - Import path for existing PowerPoints and hexagon PDFs.
 - Multilingual content (SteamHead operates internationally; Chinese names removed from skill files for now, revisit for i18n).
-- Subdomain/URL for Living Lessons (e.g., labs.steamhead.space).
 
 - Confirm group name: "Computer Foundations" vs "Computer Use".
 - How the two placeholder slots visually expand into the tool wings on the class chart.

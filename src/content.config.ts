@@ -192,7 +192,9 @@ const classes = defineCollection({
 		lat:     z.number().min(-90).max(90),
 		lng:     z.number().min(-180).max(180),
 		year:    z.string().regex(/^\d{4}-\d{2}$/),
-		grade:   z.string(),
+		// One grade, or a range for a mixed group: "K-2".
+		grade:   z.string().regex(/^(K|\d{1,2})(-\d{1,2})?$/),
+		section: z.string().regex(/^[A-Z]$/).optional(),
 		status:  z.enum(['active', 'archived']),
 		// D5: false keeps the class off the public site entirely.
 		public:  z.boolean(),

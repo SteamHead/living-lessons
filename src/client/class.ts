@@ -2,6 +2,7 @@
 import { $, el, freshLesson, html, pageData, setCurrentClass } from './dom';
 import { DEFAULT_SESSIONS, chart, load, localDate, merge, parse, removeLesson, saveLesson, store, type Records } from '../lib/records';
 import { DEMO_RECORDS } from '../data/demo';
+import { gradesIn } from '../lib/lesson';
 import type { Skill } from '../lib/catalog';
 
 interface Hexagon { id: string; title: string; grades: string[]; sessions: number; time: string; badges: { id: string; level: number }[] }
@@ -110,11 +111,12 @@ function drawJournal() {
 
 // --- lesson picker ----------------------------------------------------------
 const fits = $<HTMLInputElement>('fits');
+const grades = gradesIn(grade);
 fits.onchange = drawPicks;
 function openPicker() { drawPicks(); $<HTMLDialogElement>('picker').showModal(); }
 function drawPicks() {
 	const taught = new Set(records.lessons.filter(l => l.classId === classId).map(l => l.hexId));
-	const list = hexagons.filter(h => !fits.checked || h.grades.includes(grade));
+	const list = hexagons.filter(h => !fits.checked || h.grades.some(g => grades.includes(g)));
 	$('picks').replaceChildren(...list.map(h => el('li', {},
 		el('div', {}, el('h3', {}, h.title), el('p', {}, [
 			h.badges.map(b => `${skill.get(b.id)?.name ?? b.id} L${b.level}`).join(', '),

@@ -19,7 +19,8 @@ screens. The look and interactions are already prototyped in
 
 The loop a teacher needs works end to end: Atlas → Class Page → Stage Rail →
 award badges → chart. What was built, what was left out and why:
-[docs/changelog-2026-12-24.md](docs/changelog-2026-12-24.md). Proposed
+[docs/changelog-2026-12-24.md](docs/changelog-2026-12-24.md) and its
+[(b) follow-up](docs/changelog-2026-12-24b.md). Proposed
 decisions: D33–D35. Milestone 3 is the shared database (D1) and sign-in, which
 replaces one file, `src/lib/records.ts`.
 
