@@ -18,7 +18,7 @@ project_tags: [motors, circuits, art, motion, testing]
 materials: [cups, markers, dc-motors, motor-fans, battery-holders, tape, weights, poster-paper]
 reflection_default: tier2
 status: draft
-flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "Craft Circuits L3 is a judgment call: it treats the motor, battery pack and wires as a kit. Check it against the L3 rubric.", "Parts to count before class: one motor, fan and battery pack per bot. Not confirmed that the makerspace has a class set.", "The printable is in English and Kazakh and names the Astana event; an English-only version is not made yet."]
+flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "Craft Circuits L3 is a judgment call: it treats the motor, battery pack and wires as a kit. Check it against the L3 rubric.", "Parts to count before class: one motor, fan and battery pack per bot.", "The printable is in English and Kazakh and names the Astana event; an English-only version was made 2026-12-24 and will replace the link once it is uploaded."]
 source: "SteamHead Family Maker Day kit, December 2026 (station 9)"
 ---
 

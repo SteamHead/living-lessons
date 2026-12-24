@@ -18,7 +18,7 @@ project_tags: [structures, motion, testing, teams]
 materials: [paper, blue-tape, marbles, timer, poster-paper]
 reflection_default: tier2
 status: draft
-flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "Needs clear wall space for every team, and tape that is safe on your paint. Test one strip first.", "The printable is in English and Kazakh and names the Astana event; an English-only version is not made yet."]
+flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "Needs clear wall space for every team, and tape that is safe on your paint. Test one strip first.", "The printable is in English and Kazakh and names the Astana event; an English-only version was made 2026-12-24 and will replace the link once it is uploaded."]
 source: "SteamHead Family Maker Day kit, December 2026 (station 6)"
 ---
 

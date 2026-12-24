@@ -18,7 +18,7 @@ project_tags: [motors, circuits, vehicles, empathy, testing]
 materials: [cardboard, dc-motors, motor-wheels, battery-holders, zip-ties, tape, meterstick]
 reflection_default: tier2
 status: draft
-flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "May need two sessions in a real class. If so, set sessions to 2 and add a Re-entry Prompt.", "Craft Circuits L3 is a judgment call: it treats the motor, battery holder and wires as a kit. Check it against the L3 rubric.", "Parts to count before class: one geared motor, wheel and battery holder per shuttle, with cardboard bases cut ahead. Not confirmed that the makerspace has a class set.", "The printable is in English and Kazakh and names the Astana event; an English-only version is not made yet."]
+flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "May need two sessions in a real class. If so, set sessions to 2 and add a Re-entry Prompt.", "Craft Circuits L3 is a judgment call: it treats the motor, battery holder and wires as a kit. Check it against the L3 rubric.", "Parts to count before class: one geared motor, wheel and battery holder per shuttle, with cardboard bases cut ahead.", "The printable is in English and Kazakh and names the Astana event; an English-only version was made 2026-12-24 and will replace the link once it is uploaded."]
 source: "SteamHead Family Maker Day kit, December 2026 (station 5)"
 ---
 

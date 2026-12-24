@@ -18,7 +18,7 @@ project_tags: [character, symmetry, paper, soft-start]
 materials: [paper, markers, crayons, scissors, tape, modeling-clay]
 reflection_default: tier2
 status: draft
-flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "The printable is in English and Kazakh and names the Astana event; an English-only version is not made yet."]
+flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "The printable is in English and Kazakh and names the Astana event; an English-only version was made 2026-12-24 and will replace the link once it is uploaded."]
 source: "SteamHead Family Maker Day kit, December 2026 (station 4)"
 ---
 
