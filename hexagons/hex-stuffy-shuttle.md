@@ -18,7 +18,7 @@ project_tags: [motors, circuits, vehicles, empathy, testing]
 materials: [cardboard, dc-motors, motor-wheels, battery-holders, zip-ties, tape, meterstick]
 reflection_default: tier2
 status: draft
-flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "May need two sessions in a real class. If so, set sessions to 2 and add a Re-entry Prompt.", "Craft Circuits L3 is a judgment call: it treats the motor, battery holder and wires as a kit. Check it against the L3 rubric.", "Parts to count before class: one geared motor, wheel and battery holder per shuttle, with cardboard bases cut ahead.", "The printable is in English and Kazakh and names the Astana event; an English-only version was made 2026-12-24 and will replace the link once it is uploaded."]
+flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "May need two sessions in a real class. If so, set sessions to 2 and add a Re-entry Prompt.", "Craft Circuits L3 is a judgment call: it treats the motor, battery holder and wires as a kit. Check it against the L3 rubric.", "Parts to count before class: one geared motor, wheel and battery holder per shuttle, with cardboard bases cut ahead."]
 source: "SteamHead Family Maker Day kit, December 2026 (station 5)"
 ---
 
@@ -47,8 +47,7 @@ order: zip-tie the motor tightly under the base, push on the wheel, add a
 cardboard skid, tape the battery holder on top. Safety, out loud: the bare
 ends of the red and black wires never touch each other, because the battery
 gets hot. Printable:
-[station poster, pages 9-10](https://files.steamhead.space/astana-2026/family-maker-day-station-posters.pdf)
-and [mission card, page 8](https://files.steamhead.space/astana-2026/family-maker-day-templates.pdf).
+[station poster and mission cards, 3 pages](https://files.steamhead.space/living-lessons/stuffy-shuttle.pdf). Print at 100%.
 
 ## The Challenge
 

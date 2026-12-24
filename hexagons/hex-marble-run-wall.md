@@ -18,7 +18,7 @@ project_tags: [structures, motion, testing, teams]
 materials: [paper, blue-tape, marbles, timer, poster-paper]
 reflection_default: tier2
 status: draft
-flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "Needs clear wall space for every team, and tape that is safe on your paint. Test one strip first.", "The printable is in English and Kazakh and names the Astana event; an English-only version was made 2026-12-24 and will replace the link once it is uploaded."]
+flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "Needs clear wall space for every team, and tape that is safe on your paint. Test one strip first."]
 source: "SteamHead Family Maker Day kit, December 2026 (station 6)"
 ---
 
@@ -44,8 +44,7 @@ Lay a flat strip across two hands and set a marble on it: it flops. Fold the
 long sides up into a U and try again. Then tape one ramp to the wall, and ask
 which will be slower, steep or gentle. Micro-tip: when a marble jumps off at a
 turn, add a little paper wall there. Printable:
-[station poster, pages 11-12](https://files.steamhead.space/astana-2026/family-maker-day-station-posters.pdf),
-[lab card, page 8, and community board, page 10](https://files.steamhead.space/astana-2026/family-maker-day-templates.pdf).
+[station poster, lab cards and community board, 4 pages](https://files.steamhead.space/living-lessons/marble-run-wall.pdf). Print at 100%.
 
 ## The Challenge
 

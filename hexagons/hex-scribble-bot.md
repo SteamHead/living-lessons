@@ -18,7 +18,7 @@ project_tags: [motors, circuits, art, motion, testing]
 materials: [cups, markers, dc-motors, motor-fans, battery-holders, tape, weights, poster-paper]
 reflection_default: tier2
 status: draft
-flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "Craft Circuits L3 is a judgment call: it treats the motor, battery pack and wires as a kit. Check it against the L3 rubric.", "Parts to count before class: one motor, fan and battery pack per bot.", "The printable is in English and Kazakh and names the Astana event; an English-only version was made 2026-12-24 and will replace the link once it is uploaded."]
+flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "Craft Circuits L3 is a judgment call: it treats the motor, battery pack and wires as a kit. Check it against the L3 rubric.", "Parts to count before class: one motor, fan and battery pack per bot."]
 source: "SteamHead Family Maker Day kit, December 2026 (station 9)"
 ---
 
@@ -45,7 +45,7 @@ spin it again: it shakes. That shake is vibration, the same thing a phone does
 when it buzzes. Then trace the loop together: battery, wire, motor, wire,
 battery. Safety, out loud: hair and fingers stay away from the spinning fan,
 and the two bare wire ends never touch each other. Printable:
-[station poster, pages 17-18](https://files.steamhead.space/astana-2026/family-maker-day-station-posters.pdf).
+[station poster, 2 pages](https://files.steamhead.space/living-lessons/scribble-bot.pdf). Print at 100%.
 
 ## The Challenge
 

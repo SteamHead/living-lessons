@@ -18,7 +18,7 @@ project_tags: [character, symmetry, paper, soft-start]
 materials: [paper, markers, crayons, scissors, tape, modeling-clay]
 reflection_default: tier2
 status: draft
-flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "The printable is in English and Kazakh and names the Astana event; an English-only version was made 2026-12-24 and will replace the link once it is uploaded."]
+flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review."]
 source: "SteamHead Family Maker Day kit, December 2026 (station 4)"
 ---
 
@@ -45,8 +45,7 @@ Fold a sheet in half, draw a simple shape, and cut through both layers. Open
 your hands: the front and back match exactly. Tape around the edge, leave a
 gap, push in paper scraps, close the gap. Micro-tip: big round shapes stuff
 easily; skinny legs and tails tear, so tape those on afterward. Printable:
-[station poster, pages 7-8](https://files.steamhead.space/astana-2026/family-maker-day-station-posters.pdf)
-and [two starter shapes, pages 6-7](https://files.steamhead.space/astana-2026/family-maker-day-templates.pdf).
+[station poster and two starter shapes, 4 pages](https://files.steamhead.space/living-lessons/stuffy-maker.pdf). Print at 100%.
 
 ## The Challenge
 
