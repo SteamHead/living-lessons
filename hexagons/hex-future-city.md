@@ -18,7 +18,7 @@ project_tags: [shared-build, geometry, paper, community]
 materials: [paper, card-stock, box-templates, scissors, tape, markers, poster-paper]
 reflection_default: tier2
 status: draft
-flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "Same shared-build shape as hex-space-station-modules, without the circuit. Decide whether both are wanted for K-2.", "The printable is in English and Kazakh and names the Astana event; an English-only version was made 2026-12-24 and will replace the link once it is uploaded."]
+flags: ["AI draft from the Family Maker Day station poster; not yet run as a full class lesson from this file. Grades, timing, badges and reflection prompts are guesses to review.", "Same shared-build shape as hex-space-station-modules, without the circuit. Decide whether both are wanted for K-2."]
 source: "SteamHead Family Maker Day kit, December 2026 (station 1)"
 ---
 
@@ -44,9 +44,7 @@ until someone offers something that surprises you.
 Hold up a net, the flat shape a box makes when you unfold it. Count the
 squares together, then fold it into a cube. Show the other shapes the same
 way: a tube, a pyramid, a triangle roof. Micro-tip: fold every line first,
-then tape. Printable:
-[station poster, pages 1-2](https://files.steamhead.space/astana-2026/family-maker-day-station-posters.pdf)
-and [shape nets, page 1](https://files.steamhead.space/astana-2026/family-maker-day-templates.pdf).
+then tape.
 
 ## The Challenge
 

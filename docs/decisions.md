@@ -154,6 +154,9 @@ D21 puts badge grants in Cloudflare D1. That needs a database and sign-in, and c
 **Addresses:** the public site is `sessions.steamhead.space`; the classroom site is `classroom.steamhead.space`. Browser records (D34) are tied to the address, so the classroom one must not change once teaching starts.
 **Class names:** Sunset has several classes per grade, so ids and names carry a section letter in weekly timetable order (`sunset-g2a-2026`, "Grade 2A Makers"). Mixed or specialist groups get neutral names ("Thursday Makers 1"), because this repo is public. Rules: `classes/_README.md`.
 
+## D37 — Lesson handouts are web pages, not PDFs (DECIDED by James, 2026-12-24)
+Handouts live as plain HTML in `printables/` and print from `/print/<hexagon id>/`. A merge publishes them, nobody uploads files by hand, and changes can be reviewed line by line. Rejected: PDFs in Cloudflare R2 (a person has to upload every version) and PDFs in this repo (the org rule keeps binary documents out). **The cost:** the result depends on the visitor's print settings, so the page asks for 100% scale. "Save as PDF" in the print window covers anyone who needs a file. Rules: `printables/_README.md`.
+
 ## Open questions (carried forward)
 - How many HHH skills appear on a class chart at once — all badges, or domain view that zooms into badges.
 - Which face-blur tool goes in the pipeline.

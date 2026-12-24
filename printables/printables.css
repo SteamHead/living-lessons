@@ -1,0 +1,80 @@
+/* Printable pages: US Letter, one .pg per sheet. Shared by every file in this
+   folder. Comes from the Family Maker Day kit; see _README.md. */
+@page { size: letter; margin: 0; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+:root{--k:#141414;--y:#F1D302;--mg:#EDA83E;--tl:#5EB1BF;--or:#EF7B44;--gd:#F2B705;--bl:#409FCD;--lg:#D7D7D7;--dg:#474747;--paper:#FBF6EC;--acc:#5EB1BF}
+.pg{width:816px;height:1056px;box-sizing:border-box;position:relative;overflow:hidden;background:var(--paper);font-family:'Montserrat Variable',sans-serif;color:var(--k);display:flex;flex-direction:column}
+.band{position:relative;flex:none;height:116px;background:var(--k);display:flex;align-items:center;gap:22px;padding:0 44px;box-sizing:border-box;overflow:hidden}
+.band.sm{height:84px}
+.stripes{flex:none;height:14px;display:flex;flex-direction:column}
+.stripes i{display:block;flex:1}
+.badge{flex:none;width:92px;height:92px;position:relative;font-family:'Varela Round','Montserrat Variable',sans-serif;margin-left:8px}
+.band.sm .badge{width:70px;height:70px}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ttl{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.ttl .kick{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--y)}
+.ttl h1{margin:0;font-family:'Varela Round','Montserrat Variable',sans-serif;font-weight:400;font-size:46px;line-height:1.02;color:#F4F4F4}
+.band.sm .ttl h1{font-size:34px}
+.deco{position:absolute;right:0;top:0;height:100%;width:210px;pointer-events:none}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;padding:18px 40px 16px}
+.card{background:#fff;border:3px solid var(--k);border-radius:22px;box-shadow:6px 6px 0 var(--acc);padding:14px 22px 16px;box-sizing:border-box}
+.card.flat{box-shadow:none}
+.card.k{background:var(--k);color:#F4F4F4;box-shadow:6px 6px 0 var(--acc)}
+.lbl{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.13em;text-transform:uppercase;background:var(--k);color:var(--y);border-radius:999px;padding:6px 14px;margin-bottom:10px}
+.card.k .lbl{background:var(--y);color:var(--k)}
+.en{font-size:19px;font-weight:600;line-height:1.28;margin:0}
+.big .en{font-size:27px;font-weight:700;line-height:1.2}
+.ill{flex:1;min-height:150px;display:flex;align-items:center;justify-content:center;padding:0 10px}
+.ill svg{max-height:100%}
+.list{display:flex;flex-direction:column;gap:10px}
+.it{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);border:3px solid var(--k);font-family:'Varela Round','Montserrat Variable',sans-serif;font-size:19px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin-top:1px}
+.box{flex:none;width:28px;height:28px;border:3px solid var(--k);border-radius:7px;background:#fff;box-sizing:border-box;margin-top:2px}
+.row{display:flex;gap:14px}
+.row>*{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;background:var(--paper);border:2.5px solid var(--k);border-radius:999px;padding:5px 14px 5px 6px}
+.chip .ic{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;border:2px solid var(--k);box-sizing:border-box}
+.chip .ic svg{width:22px;height:22px}
+.chip .en{font-size:16px;line-height:1.15}
+.ft{flex:none;height:60px;background:var(--k);display:flex;align-items:center;gap:16px;padding:0 40px 0 30px;color:#F4F4F4}
+.ft img{height:44px;width:auto;display:block}
+.ft .mid{flex:1;display:flex;flex-direction:column;line-height:1.2}
+.ft .mid b{font-size:14px;font-weight:700}
+.ft .mid span{font-size:12px;color:#BDBDBD}
+.ft .pgno{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--y);text-align:right}
+.warn{border-color:var(--or);box-shadow:6px 6px 0 var(--or)}
+.warn .lbl{background:var(--or);color:var(--k)}
+.small .en{font-size:17px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl td,.tbl th{border:2px solid var(--k);padding:6px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--y);font-weight:800}
+.wline{border-bottom:2.5px solid var(--k);height:30px}
+.bk{gap:11px !important;padding-top:14px !important;padding-bottom:12px !important}
+.bk .card{padding:10px 18px 12px;border-radius:18px;box-shadow:5px 5px 0 var(--acc)}
+.bk .card.flat{box-shadow:none}
+.bk .card.warn{box-shadow:5px 5px 0 var(--or)}
+.bk .lbl{margin-bottom:7px;font-size:12px;padding:5px 12px}
+.bk .en{font-size:16.5px}
+.bk .big .en{font-size:21px}
+.bk .num{width:30px;height:30px;font-size:16px}
+.bk .chip{padding:3px 12px 3px 4px}
+.bk .chip .ic{width:26px;height:26px}
+.bk .chip .ic svg{width:19px;height:19px}
+.bk .chip .en{font-size:14px}
+.bk .row{gap:12px}
+.mat{display:flex;gap:12px;align-items:baseline;border-top:2.5px dashed var(--k);padding-top:8px}
+.mat .lbl{flex:none;margin:0}
+.hw .en{font-size:15.5px !important;line-height:1.22}
+.hw .num{width:26px;height:26px;font-size:14px;border-width:2.5px}
+.hw .it{gap:10px}
+.band.sm .ttl{gap:2px}
+
+/* Templates and cards without the black header use slightly smaller text. */
+.plain .en{font-size:18px;font-weight:600;line-height:1.28;margin:0}
+.plain .big .en{font-size:26px;font-weight:700;line-height:1.2}
+.plain .chip .en{font-size:15px;line-height:1.15}
+.plain .small .en{font-size:16px}
+.plain .bk .en{font-size:16px}
+.plain .bk .big .en{font-size:20px}
+.plain .hw .en{font-size:14.5px !important;line-height:1.22}

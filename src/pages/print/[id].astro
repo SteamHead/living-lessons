@@ -1,0 +1,42 @@
+---
+/* Printable handouts for one lesson (D37). The pages are plain HTML in
+   printables/, our own files, so they are placed on the page as they are. */
+import '@fontsource/varela-round';
+import '@fontsource-variable/montserrat';
+import '../../../printables/printables.css';
+import '../../styles/print.css';
+import { getCollection } from 'astro:content';
+import { countSheets, printables } from '../../lib/printables';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async () => {
+  const lessons = new Map((await getCollection('hexagons')).map(h => [h.data.id, h.data.title]));
+  return Object.entries(printables).map(([id, html]) => {
+    const title = lessons.get(id);
+    if (!title) throw new Error(`printables/${id}.html has no matching lesson in hexagons/`);
+    return { params: { id }, props: { title, html, sheets: countSheets(html) } };
+  });
+}) satisfies GetStaticPaths;
+
+const { title, html, sheets } = Astro.props;
+const { id } = Astro.params;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Print {title} · Living Lessons</title>
+    <meta name="description" content={`Printable handouts for ${title}, ${sheets} pages, US Letter.`} />
+  </head>
+  <body>
+    <header class="toolbar">
+      <a href={`/teach/${id}/`}>← {title}</a>
+      <p>{sheets} pages, US Letter. Print at <strong>100%</strong> so cut-out shapes stay the right size. For a PDF, choose "Save as PDF".</p>
+      <button id="print">Print</button>
+    </header>
+    <main class="sheets" set:html={html} />
+    <script>document.getElementById('print')!.addEventListener('click', () => window.print());</script>
+  </body>
+</html>
