@@ -19,6 +19,9 @@ export default defineConfig({
 	// it will do nothing until you add `@astrojs/markdown-remark` and set
 	// `markdown: { processor: unified() }` — the template hit exactly this.
 	adapter: cloudflare(),
+	// We use no server sessions. Left on, the adapter adds a "SESSION" storage
+	// binding with no id, and Cloudflare's preview builds (`wrangler preview`) fail.
+	session: false,
 	vite: {
 		// One codebase, two builds (docs/changelog-2026-12-24.md):
 		//   npm run build            -> public: only `public: true` classes + a sample class
