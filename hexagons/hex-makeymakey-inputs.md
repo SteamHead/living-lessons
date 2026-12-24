@@ -18,7 +18,7 @@ project_tags: [electronics, coding, imagination-fair-feeder, independence]
 materials: [makeymakey-kits, alligator-clips, foil, metal-objects, laptops]
 reflection_default: tier3
 status: field-tested
-flags: ["Craft Circuits ladder revision landed 2026-07-15 (D15): kit-guided-then-free is L3. MakeyMakey classified as a Craft Circuits kit."]
+flags: ["Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "Craft Circuits ladder revision landed 2026-07-15 (D15): kit-guided-then-free is L3. MakeyMakey classified as a Craft Circuits kit."]
 source: "G5 classroom journal, April 2026"
 ---
 
@@ -29,11 +29,16 @@ computer chip inside?
 
 ## Hook
 
+> Make it work without me.
+
 Live demo with one volunteer: complete the circuit through a human touch chain
 and the computer responds. Hand out the metal "fruits and vegetables." The
 challenge today isn't making it work — it's making it work *without me*.
 
 ## Mini-Lesson
+
+> The instructions are your teacher today.
+> Printed cards and makeymakey.com.
 
 Two minutes only: where the instructions live (printed cards +
 makeymakey.com), and the fifth-grade frame — following technical instructions

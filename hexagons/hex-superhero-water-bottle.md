@@ -22,7 +22,7 @@ reflection_default: tier2
 status: draft
 flags:
   [
-    "AI draft of the evolved deck Hexagon 19 (printed version was 'design a home for a client'; 2025-26 ran the superhero water-bottle version — per James, rely on evolved versions). Deck ambiguity: bottle vs. bottle HOLDER — body written to allow either; James to settle in review.",
+    "Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft of the evolved deck Hexagon 19 (printed version was 'design a home for a client'; 2025-26 ran the superhero water-bottle version — per James, rely on evolved versions). Deck ambiguity: bottle vs. bottle HOLDER — body written to allow either; James to settle in review.",
     "Per James this is a lead-up to hex-design-challenge-client but deliberately NOT sequence-linked.",
     "Grades set wide per James; grade 1 floor guessed. Base material paper-or-cardboard is the teacher's on-the-fly call, not encoded.",
     "audience: self (the superhero client is imagined, not a real person the maker serves) — review if that reads wrong.",
@@ -37,6 +37,9 @@ that looks amazing but barely works?
 
 ## Hook
 
+> Heroes get thirsty.
+> Design a bottle that survives your hero's life AND looks like it belongs on a hero.
+
 Your client today does heroic things: leaps off rooftops, runs through fire,
 saves cats from trees. And heroes get thirsty. Design a water bottle — or a
 carrier for one — that survives your hero's life AND looks like it belongs on
@@ -44,6 +47,9 @@ a hero. Two words rule today: **functional** (how it's used) and **aesthetic**
 (how it looks and makes you feel). A hero needs both.
 
 ## Mini-Lesson
+
+> Functional is how it's used. Aesthetic is how it looks.
+> What does your hero do all day? What's their style?
 
 Pick your hero first — invented or classic-style — and answer two questions
 about them before designing: what do they DO all day (that's where function

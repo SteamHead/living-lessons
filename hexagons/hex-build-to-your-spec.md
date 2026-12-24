@@ -21,7 +21,7 @@ reflection_default: tier2
 status: draft
 flags:
   [
-    "AI draft; net-new activity — the 4-5 half of the make-for-yourself pair (K-3 half is hex-make-for-yourself; parallel variants, not sequence-linked to each other). Structure per James 2026-07-18: constraint cards + self-authored spec, with the spec REFLECTIVE (self-scored at the end, no teacher evaluation), and forced iteration demoted to the Stretch Goal.",
+    "Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft; net-new activity — the 4-5 half of the make-for-yourself pair (K-3 half is hex-make-for-yourself; parallel variants, not sequence-linked to each other). Structure per James 2026-07-18: constraint cards + self-authored spec, with the spec REFLECTIVE (self-scored at the end, no teacher evaluation), and forced iteration demoted to the Stretch Goal.",
     "constraint-cards is an external classroom material James already owns, referenced by name only; a printable-PDF link may be added later — leave the material id stable.",
     "Per D22, the Stretch Goal revision carries no badge evidence by rule.",
   ]
@@ -34,6 +34,9 @@ How do you know when something you built is actually finished?
 
 ## Hook
 
+> Today you're the client AND the engineer.
+> Write down what "done" means. Then be honest about whether you hit it.
+
 Engineers don't start by building — they start by writing down what "done"
 means, and then they're honest about whether they hit it. Today you're the
 client AND the engineer: you'll make something for yourself, but first you'll
@@ -42,6 +45,9 @@ make it harder on purpose. At the end, nobody grades you against your spec
 except you — and you don't get to pretend.
 
 ## Mini-Lesson
+
+> Draw two constraint cards. Write three requirements.
+> Make each one something you can check.
 
 Two tools, five minutes. **Constraint cards:** draw two from the deck — each
 adds a rule your build must obey (a moving part, a weight it must hold, a

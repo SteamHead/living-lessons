@@ -22,7 +22,7 @@ reflection_default: tier1
 status: draft
 flags:
   [
-    "AI draft; net-new activity (no deck legacy_number) — the K-3 half of the make-for-yourself pair James specified 2026-07-18; the 4-5 half is hex-build-to-your-spec. Deliberately NOT sequence-linked to it (parallel grade variants, not a progression).",
+    "Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft; net-new activity (no deck legacy_number) — the K-3 half of the make-for-yourself pair James specified 2026-07-18; the 4-5 half is hex-build-to-your-spec. Deliberately NOT sequence-linked to it (parallel grade variants, not a progression).",
     "Paper is the default base for these grades; cardboard on the table as the alternative for classes/kids who want it (grade 1 classes have done cardboard!) — teacher's on-the-fly call, not encoded.",
     "card-craft L2 evidence assumes the paper path (scissors, tape, templates); a cardboard class is working above the claimed rung, which is fine — badge the level demonstrated.",
   ]
@@ -36,6 +36,9 @@ was YOU?
 
 ## Hook
 
+> Today the client is you.
+> What bugs you? What do you wish you had?
+
 Today the client is the person you know best in the whole world: you. What
 bugs you? What do you wish you had? A holder for your treasures, a stand for
 your water bottle, a crown for Fridays, a garage for one small car — if it
@@ -43,6 +46,9 @@ would make YOUR day better, it's a real project. Nobody knows this client
 better than you do.
 
 ## Mini-Lesson
+
+> Look before you build.
+> Draw your problem or wish. Draw lots of ideas, fast. Circle the one that makes you happiest.
 
 Even when you're the client, makers look before they build. Draw your
 problem or wish first — you, where it happens, what's missing. Then draw

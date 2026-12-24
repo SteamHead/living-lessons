@@ -19,7 +19,7 @@ project_tags: [tool-license, safety, station]
 materials: [hot-glue-guns, hot-glue-sticks, cardboard, control-worksheets, popsicle-sticks]
 reflection_default: tier1
 status: draft
-flags: ["AI draft merging deck Hexagons 8 (Do It Together) and 9 (Learning Station) into one license activity; legacy_number kept as 8, see source. Grade floor guessed — review."]
+flags: ["Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft merging deck Hexagons 8 (Do It Together) and 9 (Learning Station) into one license activity; legacy_number kept as 8, see source. Grade floor guessed — review."]
 source: "SHTeam Labs Hexagon deck 2025-26, Hexagons 8 & 9"
 ---
 
@@ -29,12 +29,18 @@ What makes hot glue grab almost anything — and what makes it let go?
 
 ## Hook
 
+> Control beats speed.
+> Glue is like handwriting.
+
 The honest confession: everyone who uses hot glue gets one tiny burn
 eventually. The license isn't about never touching heat — it's about making
 burns boring: tiny, rare, never big. Show the control worksheet. Glue is like
 handwriting: control beats speed.
 
 ## Mini-Lesson
+
+> Hot at the nozzle. Hot in the fresh glue.
+> Elbow room. Watch the wires. Plan the path. Hold the join until it cools.
 
 Safety said out loud, every time: elbow room from teammates, watch the wires,
 plan the glue path, gun back in its holder when not in your hand. Then the

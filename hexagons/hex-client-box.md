@@ -22,7 +22,7 @@ reflection_default: tier2
 status: draft
 flags:
   [
-    "AI draft of the evolved classroom version of deck Hexagon 10 (printed version was 'construct a cube'; the 2025-26 class ran it as a client box — per James, rely on the evolved versions). Grades and build time guessed from PPT context — review.",
+    "Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft of the evolved classroom version of deck Hexagon 10 (printed version was 'construct a cube'; the 2025-26 class ran it as a client box — per James, rely on the evolved versions). Grades and build time guessed from PPT context — review.",
     "audience set to younger-students per James (2026-07-18): the marquee client is kindergartners. The client list also includes staff (seed-pot teacher, glue station) — single-enum limitation, noted.",
     "Client list genericized to roles per D6.",
   ]
@@ -35,6 +35,9 @@ Why do humans make things — and who are they making them for?
 
 ## Hook
 
+> Today you have a real client.
+> Real people, real problems. Pick yours.
+
 Because things are useful! And today, for the first time, you have a real
 client. Introduce the client list: kindergartners whose crayons roll off the
 table and get lost; a teacher who starts seeds with 2nd–4th graders and needs
@@ -43,6 +46,9 @@ holder that keeps 4–8 glue sticks upright and obvious. Real people, real
 problems. Pick yours.
 
 ## Mini-Lesson
+
+> Need or want?
+> A need is what the box must do or it fails. A want is what would make your client love it.
 
 Needs versus wants: a **need** is what the box must do or it fails (crayons
 don't fall out the bottom); a **want** is what would make your client love it

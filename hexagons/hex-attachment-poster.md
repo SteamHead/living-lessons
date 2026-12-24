@@ -22,7 +22,7 @@ reflection_default: tier2
 status: draft
 flags:
   [
-    "AI draft of the evolved classroom version of deck Hexagon 14 (printed version was solo no-adhesive joint exploration; the 2025-26 class ran it as a team poster for 1st graders — per James, rely on the evolved versions). PPT listed 10-15 min, which reads short for a team poster; build_time widened — review.",
+    "Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft of the evolved classroom version of deck Hexagon 14 (printed version was solo no-adhesive joint exploration; the 2025-26 class ran it as a team poster for 1st graders — per James, rely on the evolved versions). PPT listed 10-15 min, which reads short for a team poster; build_time widened — review.",
     "Workshop L3 requires the tutorial to be TAUGHT to at least two students and improved from their questions — the show-and-improve step in Requirements exists to make that claim honest. If the teach step gets cut in practice, drop the badge to Workshop L1-2 and rewrite the evidence.",
     "Badge Evidence echoes Setup and Cleanup L3 — that level is canonical, but Workshop L3 wording should be re-checked if the Workshop ladder is revised.",
   ]
@@ -35,6 +35,9 @@ How do you teach someone something when you're not in the room?
 
 ## Hook
 
+> Your poster has to teach when you're not there.
+> It's a final product. It will hang where the 1st graders build.
+
 This one is different: it's not a prototype — it's a **final product** with a
 real audience. The 1st graders are starting cardboard building soon, and your
 poster will hang where they work, teaching them how to connect cardboard and
@@ -42,6 +45,9 @@ paper when no big kid is around to ask. What makes a poster good enough to
 teach all by itself?
 
 ## Mini-Lesson
+
+> These joints hold with no glue and no tape.
+> Slot. Tab and slit. Folded flange. Folded hinge.
 
 Fast demo of three or four no-adhesive joints: the slot joint (two slits,
 slide together), tab-and-slit, the folded flange (an L-shaped foot for

@@ -19,7 +19,7 @@ project_tags: [warm-up, structures, first-session]
 materials: [paper]
 reflection_default: tier1
 status: field-tested
-flags: ["Teamwork emphasis has no badge by design — it lives in the Teacher Goal and tool-unlocking stakes."]
+flags: ["Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "Teamwork emphasis has no badge by design — it lives in the Teacher Goal and tool-unlocking stakes."]
 source: "SHTeam Labs Hexagon deck 2025-26, Week 1 (Hexagons 11 & 12)"
 ---
 
@@ -29,11 +29,17 @@ Do people make things by themselves or with others?
 
 ## Hook
 
+> What keeps a tall thing from falling over?
+> Warm-up: one sheet of paper each. How tall can you make it stand in 3 minutes?
+
 Show 60 seconds of famous towers (Eiffel, Burj Khalifa). What keeps a tall
 thing from falling over? Then the solo warm-up: one sheet of paper each — who
 can make it stand as tall as possible in 3 minutes, no other materials?
 
 ## Mini-Lesson
+
+> Folding creates strength.
+> A flat sheet flops. A folded or rolled sheet stands.
 
 Folding creates strength: a flat sheet flops, a folded or rolled sheet stands.
 Demonstrate one fold and one tube. That's all — the rest they discover.

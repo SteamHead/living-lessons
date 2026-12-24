@@ -24,7 +24,7 @@ reflection_default: tier2
 status: draft
 flags:
   [
-    "AI draft of the evolved deck Hexagon 16 (2025-26 ran it with real named clients and requirement sheets; genericized per D6). Written client-agnostic and re-runnable — the client list changes every run.",
+    "Screen lines (the > quote under Hook) are AI-drafted from this file's own text; review before teaching.", "AI draft of the evolved deck Hexagon 16 (2025-26 ran it with real named clients and requirement sheets; genericized per D6). Written client-agnostic and re-runnable — the client list changes every run.",
     "sessions: 3 is the full arc; per James it runs 1-3 sessions with fewer for younger grades — compress by folding sessions 1-2 together and trimming the exhibition. Grade floor K flagged as guessed.",
     "audience: family per D23 ruling (choose, don't list) — clients are teacher-recruited community members OR at-home relatives; family chosen as the primary.",
     "Base material is teacher's call per class (paper for younger/newer hands, cardboard where licenses are earned) — deliberately NOT encoded structurally.",
@@ -37,6 +37,9 @@ source: "SHTeam Labs Hexagon PPT 2025-26, Hexagon 16 + Hexagon deck 2025-26 (Des
 If you could fix one small problem for someone you know, what would it be?
 
 ## Hook
+
+> A real person. A real problem. And you.
+> This is the whole design cycle in one project.
 
 Introduce this run's clients — real people from outside our classroom. Some
 years it's a librarian whose bookmarks vanish, a coach whose cones crack, a

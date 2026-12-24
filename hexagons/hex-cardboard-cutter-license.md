@@ -21,7 +21,7 @@ reflection_default: tier1
 status: draft
 flags:
   [
-    "AI draft merging deck Hexagons 6 (Do It Together) and 7 (Learning Station) into one license activity, same pattern as hex-hot-glue-license; legacy_number kept as 6, see source. Grade floor guessed — review.",
+    "Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft merging deck Hexagons 6 (Do It Together) and 7 (Learning Station) into one license activity, same pattern as hex-hot-glue-license; legacy_number kept as 6, see source. Grade floor guessed — review.",
     "Badge Evidence echoes Learning Station L2 (rubric is AI-draft, all levels) and Setup and Cleanup L2 (rubric is AI-draft) — re-check this evidence if either rubric is revised during review.",
   ]
 source: "SHTeam Labs Hexagon deck 2025-26, Hexagons 6 & 7"
@@ -33,6 +33,9 @@ What is the difference between a tool and a toy?
 
 ## Hook
 
+> Smooth is safe.
+> A good cut feels easy. If you have to force it, something is wrong.
+
 The honest framing, same as the hot glue license: the cutter license isn't
 about never slipping — it's about making slips boring: tiny, rare, never big.
 And here's the cutter's secret: **smooth is safe**. A good cut feels easy. If
@@ -40,6 +43,9 @@ you have to force it, something is wrong — and forcing is exactly when slips
 happen.
 
 ## Mini-Lesson
+
+> Smooth or stop.
+> Elbow's length apart. Thumbs tucked. Plan your route. Cutter back in its holder.
 
 Safety said out loud, every time: elbow's length from teammates, tuck your
 thumbs, plan your carving route before the blade touches, cutter back in its
