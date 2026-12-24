@@ -22,7 +22,7 @@ reflection_default: tier2
 status: draft
 flags:
   [
-    "Untested draft — designed ahead of first classroom run (A4 + James).",
+    "Screen lines (the > quote under Hook) are AI-drafted from this file's own text; review before teaching.", "Untested draft — designed ahead of first classroom run (A4 + James).",
     "Puzzle content ties to grade 4-5 curriculum (math/science) per James, favoring DOING-mechanics (find, push, collect, pattern) over text-quiz screens; the curriculum topics rotate per year and are the teacher's pick — examples in the body are examples, not requirements.",
     "Badge Evidence couples to AI-revised/AI-draft rungs: app-design L3 (revised 2026-07-18) and beta-test L2 — re-check if revised. storyboarding L2 is canonical. If a beta-test runs with ANOTHER class as players, that's beta-test L3 territory (canonical) — grant as demonstrated.",
     "App Design L3's alternate-language policy applies: Scratch (or another language the student knows) is fine if the escape-room goal holds.",
@@ -36,6 +36,9 @@ source: "James + A4, 2026-07-19 arc planning"
 What makes a locked door exciting instead of annoying?
 
 ## Hook
+
+> Get stuck. Get unstuck. Feel the click.
+> Today you start building your own escape room, where the only way out is through puzzles you solve by doing.
 
 Play one (teacher-picked) escape game together on the projector for five
 minutes — get stuck, get unstuck, feel the click. That click is what you're

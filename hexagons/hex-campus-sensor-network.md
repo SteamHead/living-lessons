@@ -21,7 +21,7 @@ reflection_default: tier2
 status: draft
 flags:
   [
-    "Untested draft — designed ahead of first classroom run (A4 + James).",
+    "Screen lines (the > quote under Hook) are AI-drafted from this file's own text; review before teaching.", "Untested draft — designed ahead of first classroom run (A4 + James).",
     "BUILT-IN SENSORS ONLY per James: temperature, light, accelerometer, compass — and sound on micro:bit V2 only. Check the classroom's board version before offering sound questions; V1 boards have no microphone.",
     "audience: community per D23 (deliberate primary — the data exhibition serves the whole campus).",
     "Data collection runs BETWEEN sessions 2 and 3 as short log visits over about a week; the sessions themselves are planning/deploy and analysis/share. Weatherproofing is a zipper bag — outdoor placements need a sheltered spot.",
@@ -35,6 +35,9 @@ source: "James + A4, 2026-07-19 arc planning"
 Which spot on campus is the hottest — and how would you PROVE it?
 
 ## Hook
+
+> Everyone has theories. Today we get data.
+> You'll build instruments that read the real world, and plant them around campus.
 
 Everyone has campus theories: the blacktop is an oven, the hallway by the
 gym is the loudest place on earth, that one door slams hard enough to shake

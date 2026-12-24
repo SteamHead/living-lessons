@@ -19,7 +19,7 @@ reflection_default: tier1
 status: draft
 flags:
   [
-    "AI draft from PPT Hexagon 30 (field-run 2025-26). Grade floor guessed — the arrow-drawing requirement suggests grade 2+; review.",
+    "Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft from PPT Hexagon 30 (field-run 2025-26). Grade floor guessed — the arrow-drawing requirement suggests grade 2+; review.",
     "Badge Evidence follows D15's Craft Circuits L2 (copper-tape paper circuit), NOT the current block-circuits.md ladder text, which predates D15 and still describes littleBits at L2. The skill file needs its D15 update — see PR notes.",
   ]
 source: "SHTeam Labs Hexagon PPT 2025-26, Hexagon 30"
@@ -32,12 +32,18 @@ electricity get to them?
 
 ## Hook
 
+> Copper tape is a flat road for electricity.
+> Draw the road yourself. If it's complete, your LED lights at the end of it.
+
 Quick round robin on the rug: what IS electricity? What do we use it for?
 Then hold up the copper tape: wires are roads for electricity, and this is a
 flat road you can stick to paper. Today you draw the road yourself — and if
 the road is complete, your LED lights at the end of it.
 
 ## Mini-Lesson
+
+> Electricity needs a complete loop.
+> Fold the tape at corners. Press it down firmly. Lay the LED legs flat on the tape.
 
 Review the rule discovered in Simple Circuits: electricity needs a complete
 loop, and the LED is a one-way door — long leg, short leg, direction matters.

@@ -18,7 +18,7 @@ project_tags: [electronics, arcade, imagination-fair-feeder, cardboard]
 materials: [makeymakey-kits, cardboard, copper-tape, foil, hot-glue-sticks, cardboard-cutters, laptops]
 reflection_default: tier2
 status: draft
-flags: ["AI draft: the D15 canonical Craft Circuits L4 example (MakeyMakey cardboard guitar) expanded to a full hexagon. Review grades, timing, and constraints against classroom reality."]
+flags: ["Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft: the D15 canonical Craft Circuits L4 example (MakeyMakey cardboard guitar) expanded to a full hexagon. Review grades, timing, and constraints against classroom reality."]
 source: "D15 canonical example + MakeyMakey classroom sessions, 2025-26"
 ---
 
@@ -29,12 +29,18 @@ where your thumbs are?
 
 ## Hook
 
+> A controller is just switches wearing a costume.
+> Today you build one that a classmate will actually play.
+
 Show the weird ones: a dance pad, a guitar controller, a steering wheel. A
 controller is just switches wearing a costume. Demo a janky cardboard guitar —
 copper-tape leads, touchable frets, real sounds. Today you build an instrument
 or controller that a **classmate** will actually play.
 
 ## Mini-Lesson
+
+> Plan your paths so they never cross.
+> Tape onto tape. Fold around corners. Test every input before you decorate.
 
 From clip to touch pad: a copper-tape lead runs from the MakeyMakey input to
 wherever a finger will land; the player holds earth. Plan conductive paths so

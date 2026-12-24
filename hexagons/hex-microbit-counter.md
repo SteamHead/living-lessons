@@ -21,7 +21,7 @@ reflection_default: tier2
 status: draft
 flags:
   [
-    "AI draft consolidating deck Hexagons 39 (Step Counter) and 40 (Touch Sensor Counter) — both build a counter driven by a sensor input; #40 adds the pin-1 touch/alligator-clip input and drops the tutorial (independence stretch). Merged as one hexagon with the touch pin as the Ceiling.",
+    "Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft consolidating deck Hexagons 39 (Step Counter) and 40 (Touch Sensor Counter) — both build a counter driven by a sensor input; #40 adds the pin-1 touch/alligator-clip input and drops the tutorial (independence stretch). Merged as one hexagon with the touch pin as the Ceiling.",
     "TWO badges by design (D8 allows up to three): Electronic Sensors L3 for the shake-sensor-and-data build; Robotics Coding L3 for motion input + install-it-in-a-game framing (its rubric wording: 'accept button or motion input... install it somewhere real — a game'). If a class only does the step counter and never games/installs it, drop Robotics Coding and keep Electronic Sensors L3 alone.",
     "DEPENDS ON BATCH 1: Electronic Sensors ladder is batch-1 branch only. Sequence batch-1 before batch-2. Robotics Coding is canonical in main already.",
     "makecode step-counter tutorial URL (makecode.microbit.org/projects/step-counter) is a live resource — flag gives a link check a home. Grade floor raised to 4 (accelerometer + data reasoning).",
@@ -36,6 +36,9 @@ think it knows a step happened?
 
 ## Hook
 
+> Turn movement into a number that goes up.
+> Then you've built the core of a scoreboard, a pedometer, a game.
+
 The micro:bit has a motion sensor inside — an accelerometer — that feels
 movement. Today you turn that feeling into a number that goes UP. Once you can
 make a number climb on command, you've built the core of a scoreboard, a
@@ -43,6 +46,9 @@ pedometer, a game — anything that keeps count. And the stretch: making it coun
 from a touch you wire yourself, with no tutorial to lean on.
 
 ## Mini-Lesson
+
+> A variable is a box that holds a number.
+> Shake it, and the code adds one.
 
 Two minutes. Open the step-counter project on makecode
 (makecode.microbit.org/projects/step-counter). Notice the idea: a **variable**

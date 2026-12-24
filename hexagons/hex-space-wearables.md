@@ -18,7 +18,7 @@ project_tags: [space, wearables, paper, cooperation, imagination-fair-feeder]
 materials: [paper, tape, scissors, crayons, string]
 reflection_default: tier1
 status: draft
-flags: ["AI draft from James's description; field-run in class. The quick draw-storm phase (Brainstorm L1) is a structural addition by Claude — cut the badge if the drawing phase isn't real in practice. Teacher goal is cooperation by design (no badge — D16 convention)."]
+flags: ["Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft from James's description; field-run in class. The quick draw-storm phase (Brainstorm L1) is a structural addition by Claude — cut the badge if the drawing phase isn't real in practice. Teacher goal is cooperation by design (no badge — D16 convention)."]
 source: "Space unit classroom sessions, 2025-26"
 ---
 
@@ -29,12 +29,18 @@ the morning?
 
 ## Hook
 
+> You may bring one treasured thing to space.
+> Make it from paper, and invent a way to wear it so it can't float away.
+
 Short ISS clip: astronauts' pencils, food packets, and tablets drifting —
 and the velcro walls that catch them. You're going to the space station, and
 you may bring one treasured thing. Today you make a paper version of it —
 AND invent a way to wear it so it can't float away.
 
 ## Mini-Lesson
+
+> Draw several ideas, fast. Circle one.
+> Then pick how it attaches: loop, clip, pocket, tether.
 
 First, a one-minute draw-storm: quickly draw several things you might bring —
 quantity first, no wrong ideas — then circle the one you'll make. Then the

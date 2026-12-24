@@ -23,7 +23,7 @@ reflection_default: tier2
 status: draft
 flags:
   [
-    "Untested draft — designed ahead of first classroom run (A4 + James). Trial-sized version of the full 'Fix Our School' civic-design arc; territory deliberately limited to one room for class-flow protection. If flow holds, scale campus-wide next year.",
+    "Screen lines (the > quote under Hook) are AI-drafted from this file's own text; review before teaching.", "Untested draft — designed ahead of first classroom run (A4 + James). Trial-sized version of the full 'Fix Our School' civic-design arc; territory deliberately limited to one room for class-flow protection. If flow holds, scale campus-wide next year.",
     "audience: classmate per D23 (deliberate primary — the room's users are the class; staff benefit too).",
     "Real-money element: a posted PTA budget can buy real items for winning fixes; over-budget fixes can be pitched to the PTA (Ceiling). Budget amount is per-year, set by teacher, never encoded.",
     "The Session 3 'meeting' format (small-team pitch while the rest of the class works independently) is a protocol candidate — proposed as `pitch-meeting` in the PR for the planning side; written as prose here until it exists.",
@@ -38,6 +38,9 @@ source: "James + A4, 2026-07-19 arc planning (trial of the civic-design idea)"
 What bugs you about this room that nobody has ever tried to fix?
 
 ## Hook
+
+> This room just hired you.
+> There's a real budget. Real fixes will be installed here, where you'll live with them.
 
 Every space has problems so familiar that people stop seeing them — the scrap
 bin that always overflows, the caddy nobody returns right, the line-up crush

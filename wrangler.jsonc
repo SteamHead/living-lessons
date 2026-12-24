@@ -10,5 +10,15 @@
 	},
 	"observability": {
 		"enabled": true
+	},
+	// The classroom version (D35) is its own Worker, "living-lessons-classroom".
+	// Build it with: CLOUDFLARE_ENV=classroom npm run build:classroom
+	"env": {
+		"classroom": {
+			"assets": {
+				"directory": "./dist",
+				"binding": "ASSETS"
+			}
+		}
 	}
 }

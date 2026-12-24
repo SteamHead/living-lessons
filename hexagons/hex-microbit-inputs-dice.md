@@ -19,7 +19,7 @@ reflection_default: tier2
 status: draft
 flags:
   [
-    "AI draft consolidating deck Hexagons 37 (Control the Flash) and 38 (Random Numbers / Dice) — both are 'load your own code, one input drives one output,' which is a single Electronic Sensors L3 rung; merged rather than kept as two near-identical hexagons (per James: some existing ones get eliminated/consolidated).",
+    "Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft consolidating deck Hexagons 37 (Control the Flash) and 38 (Random Numbers / Dice) — both are 'load your own code, one input drives one output,' which is a single Electronic Sensors L3 rung; merged rather than kept as two near-identical hexagons (per James: some existing ones get eliminated/consolidated).",
     "DEPENDS ON BATCH 1: Badge Evidence cites the merged Electronic Sensors ladder (L3), batch-1 branch only. Sequence batch-1 before batch-2.",
     "Badge Evidence echoes Electronic Sensors L3 (AI-draft post-merge) — re-check if revised.",
     "makecode tutorial names (Dice) are live web resources — flag gives a broken-link check a home.",
@@ -34,6 +34,9 @@ then does something back. What's the "something that happens" for each?
 
 ## Hook
 
+> You do something. It does something back.
+> That's an input and an output.
+
 Yesterday the micro:bit flashed on its own. Today it waits for YOU and responds
 — that's the difference between a decoration and a tool. Frame the pattern the
 whole class will use: an **input** (you do something) triggers an **output**
@@ -41,6 +44,9 @@ whole class will use: an **input** (you do something) triggers an **output**
 picture, a number, a sound — those are outputs. Your job: wire one to the other.
 
 ## Mini-Lesson
+
+> The input block is swappable.
+> You decide what triggers what.
 
 Two minutes. Open the Dice tutorial on makecode and notice its shape: *on
 shake* (input) → *show random number* (output). Then the hack that unlocks

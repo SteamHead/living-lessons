@@ -19,7 +19,7 @@ reflection_default: tier1
 status: draft
 flags:
   [
-    "AI draft consolidating deck Hexagons 36 (Flashing Heart) into a standalone intro. Grade floor guessed at 3 — first block-coding, review.",
+    "Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft consolidating deck Hexagons 36 (Flashing Heart) into a standalone intro. Grade floor guessed at 3 — first block-coding, review.",
     "DEPENDS ON BATCH 1: Badge Evidence cites the merged Electronic Sensors ladder (L2), which lives only on the batch-1 branch until it merges. Sequence batch-1 BEFORE batch-2.",
     "Badge Evidence echoes Electronic Sensors L2 (all levels AI-draft, post-merge) — re-check if that ladder is revised in review.",
     "makecode.microbit.org tutorial names (Flashing Heart) are live web resources and may change — the flag exists so a broken-link check has a home.",
@@ -34,6 +34,9 @@ What do you think an instruction to a computer actually looks like?
 
 ## Hook
 
+> This is a whole computer.
+> Today you write the instructions it follows.
+
 Hold up a micro:bit: this is a whole computer, small enough to fit in your
 hand, and today YOU write the instructions it follows. Quick tour of the
 board — the LED grid that shows pictures, the two buttons, the little chip
@@ -41,6 +44,9 @@ that's the brain. Then the promise: by the end, you'll make it flash a heart,
 and it'll be *your* code doing it.
 
 ## Mini-Lesson
+
+> Snap blocks. Download. Move it to the micro:bit.
+> makecode.microbit.org has the Flashing Heart tutorial on the home page.
 
 Two minutes only. Where the tools live: makecode.microbit.org on the laptop,
 and the Flashing Heart tutorial right on the home page. How code runs: you

@@ -6,6 +6,7 @@ to *do* something.
 
 | Guide | When to use it |
 |---|---|
+| [teaching-with-living-lessons.md](teaching-with-living-lessons.md) | Running a class from the app, and keeping its records safe |
 | [writing-a-new-hexagon.md](writing-a-new-hexagon.md) | Authoring a new activity file |
 | [git-workflow.md](git-workflow.md) | The daily save-review-push loop, and fixing common mishaps |
 | [claude-code-setup.md](claude-code-setup.md) | Getting a Claude Code session working against this repo |

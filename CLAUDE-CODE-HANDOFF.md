@@ -15,15 +15,22 @@ possible slice that proves the pipeline, then growing toward the designed
 screens. The look and interactions are already prototyped in
 `design/explorations/`.
 
-## STATUS: Milestone 1 is COMPLETE (2026-09-13)
+## STATUS: Milestone 2 is BUILT, awaiting James's classroom test (2026-12-24)
+
+The loop a teacher needs works end to end: Atlas → Class Page → Stage Rail →
+award badges → chart. What was built, what was left out and why:
+[docs/changelog-2026-12-24.md](docs/changelog-2026-12-24.md). Proposed
+decisions: D33–D35. Milestone 3 is the shared database (D1) and sign-in, which
+replaces one file, `src/lib/records.ts`.
+
+## Milestone 1 is COMPLETE (2026-09-13)
 
 All five acceptance criteria below pass. The work is on branch
 `milestone-1-content-pipeline` (two commits, unpushed, `main` untouched),
 deployed to https://living-lessons.james-068.workers.dev. Implementation
 choices made along the way are logged as D30; the Astro 7 move as D31; deploy
-credentials as D32. **Milestone 2 has not been scoped** — that is James's next
-call, and the "explicitly NOT in milestone 1" list below is the menu it comes
-from. The rest of this file is kept as written, as the record of what M1 was.
+credentials as D32. The "explicitly NOT in milestone 1" list below was the
+menu for Milestone 2. The rest of this file is kept as written, as the record of what M1 was.
 
 Open items carried out of M1:
 - The branch needs James's review and merge.

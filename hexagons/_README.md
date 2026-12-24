@@ -69,6 +69,7 @@ Rules:
 
 1. **Wonder Question** — one opening question for the rug.
 2. **Hook** — video, story, demo, or client introduction. One short paragraph.
+   Starts with a **screen line** (below).
 3. **Mini-Lesson** — the one skill or concept taught directly, including
    micro-tips (tape-on-tape, long leg / short leg).
 4. **The Challenge** — the proven quad, verbatim format:
@@ -98,6 +99,26 @@ Rules:
    - **Tier 3 — Independent (when ready):** written or photo/video evidence
      (e.g., Google Classroom upload).
 9. **Re-entry Prompt** — only if `sessions > 1`.
+
+## Screen lines — what the class sees during Hook and Mini-Lesson
+
+Hook and Mini-Lesson are written to the teacher, so the app never projects
+them. It shows them as teacher notes. What the class sees is a quote block at
+the top of the section:
+
+```
+## Hook
+
+> No instructions today.
+> These can make light together. You and your table are going to figure it out.
+
+Hold up the two parts: a coin battery and an LED. ...
+```
+
+The first quoted line is the big text. Keep it under about 60 characters. The
+rest is smaller text under it. With no screen line the lesson still runs, with
+a plain "Eyes up here." A Mini-Lesson split into `*Session 1 — Title:*` items
+needs none: each title becomes that session's big text.
 
 ## Naming
 

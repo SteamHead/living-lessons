@@ -18,7 +18,7 @@ project_tags: [space, led, circuits, shared-build, imagination-fair-feeder]
 materials: [paper, blue-tape, scissors, coin-batteries, leds, black-fabric]
 reflection_default: tier2
 status: field-tested
-flags: ["Craft Circuits L1 (coin cell + LED) landed 2026-07-15 (D15); resolves the earlier no-badge-home gap."]
+flags: ["Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "Craft Circuits L1 (coin cell + LED) landed 2026-07-15 (D15); resolves the earlier no-badge-home gap."]
 source: "LED Space lesson notes + SHTeam Labs Hexagon deck 2025-26 (Space Station Modules)"
 ---
 
@@ -29,6 +29,9 @@ not your toys, not even you?
 
 ## Hook
 
+> The station is getting bigger.
+> Each of us designs one new module to add to it.
+
 The ISS was built one piece at a time, and it can keep growing. Show a short
 clip or concept image of a modular station. Today the station is getting
 bigger, and each of us designs one new module to add to it. Many people from
@@ -36,6 +39,9 @@ many countries live there — not everyone speaks the same language, so lights
 and signals help everyone stay safe.
 
 ## Mini-Lesson
+
+> Electricity needs a path.
+> The battery has two sides. The LED has two legs. Metal must touch metal.
 
 Mid-build interruption, on the rug. Electricity needs a path. The battery has
 two sides; the LED has two legs; direction matters; metal must touch metal.

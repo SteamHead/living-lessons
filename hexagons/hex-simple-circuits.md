@@ -16,7 +16,7 @@ project_tags: [electronics, circuits, discovery, led]
 materials: [coin-batteries, leds, tape]
 reflection_default: tier1
 status: draft
-flags: ["AI draft from James's description + LED Space lesson notes; field-run in class. K-2 continuation (paper modules + LED purpose) lives in hex-space-station-modules — consider adding hex-simple-circuits to that file's sequence.before. G3-5 forward-voltage numbers worth a fact-check before teaching."]
+flags: ["Screen lines (the > quotes under Hook and Mini-Lesson) are AI-drafted from this file's own text; review before teaching.", "AI draft from James's description + LED Space lesson notes; field-run in class. K-2 continuation (paper modules + LED purpose) lives in hex-space-station-modules — consider adding hex-simple-circuits to that file's sequence.before. G3-5 forward-voltage numbers worth a fact-check before teaching."]
 source: "LED Space lesson notes, 2025-26"
 ---
 
@@ -27,11 +27,17 @@ did each one know to turn on?
 
 ## Hook
 
+> No instructions today.
+> These can make light together. You and your table are going to figure it out.
+
 Hold up the two parts: a coin battery and an LED. "These can make light
 together. I am not going to tell you how. No instructions today — you and
 your table are going to figure it out." Hand out the caddies and step back.
 
 ## Mini-Lesson
+
+> What did you discover?
+> Long leg, short leg. Direction matters. Metal touches metal.
 
 Held until most tables have first light, then on the rug: what did you
 discover? Formalize it together — long leg, short leg, direction matters,
