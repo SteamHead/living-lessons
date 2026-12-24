@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { buildLesson, buildMinutes, inline, rubric, screenLine } from '../src/lib/lesson.ts';
+import { buildLesson, buildMinutes, gradesIn, inline, rubric, screenLine } from '../src/lib/lesson.ts';
 
 const dir = new URL('../hexagons/', import.meta.url);
 const protocolIds = ['gallery-walk', 'partner-share', 'pbl-carousel-walk'];
@@ -75,4 +75,11 @@ test('screen lines and inline text', () => {
 test('rubric lines drop the AI-draft marker and undefined rungs', () => {
 	const body = '**1 — Introductory.** *Not introduced at this level.*\n\n**2 — Early.** *(AI draft — review)* Watch a\nmentor.\n\n## Notes\n';
 	assert.deepEqual(rubric(body, [2]), { 2: 'Watch a mentor.' });
+});
+
+test('a class grade can be a range', () => {
+	assert.deepEqual(gradesIn('3'), ['3']);
+	assert.deepEqual(gradesIn('K'), ['K']);
+	assert.deepEqual(gradesIn('K-2'), ['K', '1', '2']);
+	assert.deepEqual(gradesIn('3-5'), ['3', '4', '5']);
 });

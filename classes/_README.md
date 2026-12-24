@@ -22,15 +22,16 @@ The `id` is the join key between the two worlds and is stable forever.
 ## Frontmatter
 
 ```yaml
-id: "sunset-g5-2025"      # school-grade-year; stable forever
-name: "Grade 5 Makers"    # kid-facing nickname (no student or teacher names)
+id: "sunset-g5a-2026"     # school-grade+section-year; stable forever
+name: "Grade 5A Makers"   # kid-facing nickname (no student or teacher names)
 school: "Sunset Elementary"
 city: "San Francisco"
 country: "US"
 lat: 37.749
 lng: -122.499
-year: "2025-26"
-grade: "5"
+year: "2026-27"
+grade: "5"                # or a range for a mixed group: "K-2"
+section: "A"              # optional; only when a grade has several classes
 status: "active"          # active | archived
 public: false             # D5: teacher-controlled public visibility
 blurb: "One or two sentences in the teacher's voice."
@@ -39,6 +40,11 @@ blurb: "One or two sentences in the teacher's voice."
 Privacy (D6): class nickname, school, city, grade, year are fine; no rosters,
 no student names, no staff surnames. The `public` flag governs whether this
 class renders on the public Atlas at all.
+
+Section letters follow the weekly timetable: the first class of that grade in
+the week is A. They are not the school's own labels, so the timetable that maps
+them to teachers stays out of this repo. A mixed or specialist group gets a
+neutral name and id (`sunset-thu1-2026`), never a label for the kind of class.
 
 The 68 files generated 2026-07-19 are **sample data** from real school history —
 blurbs and nicknames are placeholders; edit freely.

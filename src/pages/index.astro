@@ -7,14 +7,17 @@ import mapUrl from '../../design/atlas/atlas-map-pacific.svg?url';
 import places from '../../design/atlas/places.json';
 
 const classes = await getClasses();
-const gradeOrder = (g: string) => (g === 'K' ? 0 : Number(g));
+// Mixed groups ("K-2") go after the single grades.
+const gradeOrder = (g: string) => (g.includes('-') ? 100 : 0) + (parseInt(g) || 0);
 const active = classes.filter(c => c.status === 'active')
-  .sort((a, b) => b.year.localeCompare(a.year) || a.school.localeCompare(b.school) || gradeOrder(a.grade) - gradeOrder(b.grade));
+  .sort((a, b) => b.year.localeCompare(a.year) || a.school.localeCompare(b.school) || gradeOrder(a.grade) - gradeOrder(b.grade) || a.id.localeCompare(b.id));
 // One row per school and year; the newest year comes first.
 const rows = [...new Set(active.map(c => `${c.school}|${c.year}`))].map(key => {
   const list = active.filter(c => `${c.school}|${c.year}` === key);
   return { school: list[0].school, year: list[0].year, list };
 });
+// The map gives up height for each line of buttons (six to a line on a projector).
+const lines = rows.reduce((n, r) => n + Math.ceil(r.list.length / 6), 0);
 
 const taught = places.cities.filter(c => c.status === 'taught').map(c => ({ city: c.name, lat: c.lat, lng: c.lng }));
 const pins = new Map(taught.map(c => [c.city, { ...c, classes: [] as { id: string; name: string; school: string; year: string }[] }]));
@@ -32,7 +35,7 @@ const data = { pins: [...pins.values()] };
     <nav><a href="/hexagons/">Lesson library</a><a href="/skills/">Skills</a></nav>
   </header>
   <main>
-    <div class="map" id="map" style={`--rows:${rows.length}`}>
+    <div class="map" id="map" style={`--rows:${lines}`}>
       <img id="basemap" src={mapUrl} alt="World map with the places SteamHead has taught in yellow" />
       <div id="pins"></div>
       <button id="whole" hidden>↺ Whole world</button>
@@ -43,7 +46,7 @@ const data = { pins: [...pins.values()] };
         <div class="door-row">
           <h2>{r.school}{r.year && <small>{r.year}</small>}</h2>
           <div class="doors-list">
-            {r.list.map(c => <a class="door" href={`/class/${c.id}/`}><b>{c.grade}</b><span>{c.name}</span></a>)}
+            {r.list.map(c => <a class="door" href={`/class/${c.id}/`}><b>{c.grade}{'section' in c && c.section}</b><span>{c.name}</span></a>)}
           </div>
           {r.list[0].demo && <p>{r.list[0].blurb}</p>}
         </div>

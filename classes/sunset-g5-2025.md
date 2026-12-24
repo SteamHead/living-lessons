@@ -8,7 +8,7 @@ lat: 37.749
 lng: -122.499
 year: "2025-26"
 grade: "5"
-status: "active"
+status: "archived"
 public: false
 blurb: "SAMPLE — replace with one or two sentences in the teacher's voice about this class's year."
 flags: ["Sample data generated 2026-07-19 from James's school history; blurbs and nicknames are placeholders to edit."]
