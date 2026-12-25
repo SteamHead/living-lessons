@@ -1,125 +1,195 @@
 /*
-  The Atlas's behaviour, as decided in D27: click a pin and the map zooms to
-  it, or zooms just far enough to split a crowd of pins; click again to open
-  the list. Zoom stops at 6x because the base map has no detail beyond that.
+  The front page: a globe that tours every place we have taught (D38).
+  It turns once as a whole, then stops at each region, zooms in until the
+  places come apart, and names them. Pause, step, or drag it at any time.
 */
-import '../../design/atlas/atlas-projection.js';
+import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import world from 'world-atlas/countries-110m.json';
+import type { City, Stop } from '../lib/tour';
 import { $, el, pageData } from './dom';
 
-interface Klass { id: string; name: string; school: string; year: string }
-interface Pin { city: string; lat: number; lng: number; classes: Klass[] }
-declare const AtlasMap: { project(lng: number, lat: number, variant: string): [number, number]; params: any };
+interface Klass { id: string; name: string; school: string; year: string; city: string }
+type Point = [number, number];
+interface View { at: Point; zoom: number }
 
-const { pins } = pageData<{ pins: Pin[] }>();
-const [, , VW, VH] = AtlasMap.params.pacific.viewBox as number[];
-const MAX_ZOOM = 6, LONE_ZOOM = 4.5, CROWD_PX = 68, PAD = 110, GLIDE_MS = 420;
-const map = $('map'), basemap = $('basemap'), flyout = $('flyout');
-const xy = new Map(pins.map(p => [p, AtlasMap.project(p.lng, p.lat, 'pacific')]));
+const { stops, classes, summary } = pageData<{ stops: Stop[]; classes: Klass[]; summary: string }>();
+const cities = stops.flatMap(s => s.cities);
+const taughtIn = new Set(cities.map(c => c.iso_n3));
+const countries = (feature(world as any, (world as any).objects.countries) as any).features as any[];
+const land = countries.filter(f => !taughtIn.has(f.id)), taughtLand = countries.filter(f => taughtIn.has(f.id));
 
-interface View { k: number; x: number; y: number }
-let view: View = { k: 1, x: 0, y: 0 }, tween = 0;
-let opened = new Set<Pin>();   // already pulled clear, so the next click opens the list
+const WHOLE: View = { at: [-150, 18], zoom: 1 };
+const TRAVEL_MS = 1700, NAME_MS = 900, STAY_MS = 3300, FIRST_SPIN_MS = 7000, SPIN_MS = 16000;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = getComputedStyle(document.documentElement);
+const colour = (name: string) => css.getPropertyValue(name).trim();
+const INK = colour('--night-ink'), YELLOW = colour('--sh-yellow'), DOT = colour('--sh-accent-orange'), SEA = colour('--night'), LAND = colour('--night-land'), HERE = colour('--night-here');
 
-const size = () => ({ W: map.clientWidth, H: map.clientHeight, s: map.clientWidth / VW });
-const onScreen = (p: Pin) => { const { s } = size(), [x, y] = xy.get(p)!; return [view.x + view.k * s * x, view.y + view.k * s * y]; };
-function centred(x: number, y: number, k: number): View {
-	const { W, H, s } = size();
-	const hold = (v: number, room: number, full: number) => full <= room ? (room - full) / 2 : Math.min(0, Math.max(room - full, v));
-	return { k, x: hold(W / 2 - k * s * x, W, k * s * VW), y: hold(H / 2 - k * s * y, H, k * s * VH) };
+const canvas = $<HTMLCanvasElement>('globe'), ctx = canvas.getContext('2d')!;
+const list = $('flyout'), doors = document.getElementById('doors') as HTMLDialogElement | null;
+const globe = geoOrthographic().clipAngle(90).precision(0.6), draw = geoPath(globe, ctx), lines = geoGraticule10();
+
+let W = 0, H = 0, unit = 1;                      // canvas size in CSS px; `unit` scales type and pins
+let index = -1;                                  // which stop; -1 is the whole globe
+let view = WHOLE, from = WHOLE, to = WHOLE, leftAt = 0;
+let named = 0, stayed = 0, last = 0, laps = 0;   // `named` runs 0..1 as the labels appear
+let playing = !still;
+
+const radius = (zoom: number) => Math.min(W * (W > 700 ? 0.23 : 0.4), H * 0.43) * zoom;
+const ease = (x: number) => x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
+
+function pin(x: number, y: number, size: number, alpha = 1) {
+	const s = size * unit, top = y - s * 1.45, r = s * 0.62;
+	ctx.globalAlpha = alpha;
+	ctx.beginPath(); ctx.moveTo(x, y);
+	ctx.bezierCurveTo(x - s * 0.2, y - s * 0.7, x - r, y - s * 0.95, x - r, top);
+	ctx.arc(x, top, r, Math.PI, 0);
+	ctx.bezierCurveTo(x + r, y - s * 0.95, x + s * 0.2, y - s * 0.7, x, y);
+	ctx.fillStyle = YELLOW; ctx.fill(); ctx.lineWidth = 2.5 * unit; ctx.strokeStyle = INK; ctx.stroke();
+	ctx.beginPath(); ctx.arc(x, top, s * 0.24, 0, 7); ctx.fillStyle = INK; ctx.fill();
+	ctx.globalAlpha = 1;
 }
-const HOME = () => centred(VW / 2, VH / 2, 1);
-
-function groups(): Pin[][] {
-	const out: Pin[][] = [];
-	for (const p of pins) {
-		const [x, y] = onScreen(p);
-		const near = out.find(g => g.some(q => { const [a, b] = onScreen(q); return Math.hypot(a - x, b - y) < CROWD_PX; }));
-		if (near) near.push(p); else out.push([p]);
-	}
-	return out;
+function shape(what: any[], fill: string) {
+	ctx.beginPath(); what.forEach(f => draw(f));
+	ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = SEA; ctx.lineWidth = 1.3 * unit; ctx.stroke();
 }
 
 function render() {
-	basemap.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.k})`;
-	$('whole').hidden = view.k < 1.01;
-	const { W, H } = size();
-	$('pins').replaceChildren(...groups().flatMap(g => {
-		const at = g.map(onScreen), x = at.reduce((n, p) => n + p[0], 0) / g.length, y = at.reduce((n, p) => n + p[1], 0) / g.length;
-		if (x < -30 || y < -30 || x > W + 30 || y > H + 30) return [];
-		const n = g.reduce((sum, p) => sum + p.classes.length, 0);
-		const pin = el('button', { class: 'pin', onclick: () => clicked(g) },
-			el('span', { class: 'hex' }, n ? String(n) : g.length > 1 ? String(g.length) : ''),
-			el('span', { class: 'label' }, g.length > 1 ? `${g.length} places` : g[0].city));
-		pin.style.left = `${x}px`; pin.style.top = `${y}px`;
-		return [pin];
-	}));
-}
-function glide(to: View, then?: () => void) {
-	cancelAnimationFrame(tween);
-	const from = view, start = performance.now();
-	const ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : GLIDE_MS;
-	const frame = (now: number) => {
-		const p = ms ? Math.min(1, Math.max(0, now - start) / ms) : 1, e = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
-		view = { k: from.k + (to.k - from.k) * e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e };
-		render();
-		if (p < 1) tween = requestAnimationFrame(frame); else then?.();
-	};
-	tween = requestAnimationFrame(frame);
-}
+	const cx = W * (W > 700 ? 0.65 : 0.5), cy = H * (W > 700 ? 0.48 : 0.56), r = radius(view.zoom);
+	ctx.clearRect(0, 0, W, H);
+	globe.translate([cx, cy]).scale(r).rotate([-view.at[0], -view.at[1]]);
+	const sea = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r);
+	sea.addColorStop(0, colour('--night-sea')); sea.addColorStop(1, SEA);
+	ctx.beginPath(); draw({ type: 'Sphere' }); ctx.fillStyle = sea; ctx.fill();
+	ctx.globalAlpha = 0.18; ctx.beginPath(); draw(lines); ctx.strokeStyle = HERE; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
+	shape(land, LAND); shape(taughtLand, HERE);
 
-function clicked(g: Pin[]) {
-	closeList();
-	if (g.length === 1) {
-		if (opened.has(g[0])) return openList(g);
-		const [x, y] = xy.get(g[0])!;
-		opened = new Set(g);
-		return glide(centred(x, y, Math.max(view.k, LONE_ZOOM)));
+	const here = stops[index]?.cities ?? [];
+	for (const c of cities) {
+		if (here.includes(c) || geoDistance([c.lng, c.lat], view.at) > 1.5) continue;
+		const [x, y] = globe([c.lng, c.lat])!;
+		if (index < 0) { pin(x, y, 15); continue; }
+		ctx.beginPath(); ctx.arc(x, y, 7 * unit, 0, 7); ctx.fillStyle = DOT; ctx.fill(); ctx.lineWidth = 2.2 * unit; ctx.strokeStyle = INK; ctx.stroke();
 	}
-	const { W, H, s } = size(), pts = g.map(p => xy.get(p)!);
-	const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-	const spanX = Math.max(...xs) - Math.min(...xs), spanY = Math.max(...ys) - Math.min(...ys);
-	let closest = Infinity;
-	pts.forEach((a, i) => pts.slice(i + 1).forEach(b => { closest = Math.min(closest, Math.hypot(a[0] - b[0], a[1] - b[1])); }));
-	const pad = Math.min(PAD, W / 5);
-	const showsAll = Math.min(spanX ? (W - pad * 2) / (s * spanX) : Infinity, spanY ? (H - pad * 2) / (s * spanY) : Infinity);
-	const splits = closest > 0 ? (CROWD_PX * 1.6) / (s * closest) : MAX_ZOOM;
-	const k = Math.max(1, Math.min(splits, showsAll, MAX_ZOOM));
-	opened = new Set(g);
-	// Some neighbours (three Big Island towns) never separate at a sane zoom.
-	// If the map can't open the group any further, open a list of it instead.
-	if (k <= view.k * 1.05) return openList(g);
-	glide(centred((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2, k), () => {
-		const still = groups().filter(x => x.length > 1 && x.some(p => g.includes(p)));
-		if (still.some(x => x.length === g.length)) openList(g);
-	});
+	if (named > 0) names(here);
 }
 
-// --- the list ---------------------------------------------------------------
-let listed: Pin[] = [], year: string | null = null;
-function openList(g: Pin[]) { listed = g; year = null; drawList(); }
-function closeList() { flyout.hidden = true; }
+/** The places at this stop: pins, and a label for each, stacked so none overlap. */
+function names(here: City[]) {
+	const size = Math.max(17, 40 * unit), row = size * 1.5, pad = size * 0.38;
+	ctx.font = `600 ${size}px 'Montserrat Variable', sans-serif`; ctx.textBaseline = 'middle';
+	const spots = here.map(c => ({ c, at: globe([c.lng, c.lat])!, wide: ctx.measureText(c.name).width })).sort((a, b) => a.at[1] - b.at[1]);
+	const left = Math.min(Math.max(...spots.map(s => s.at[0])) + 80 * unit + pad, W - Math.max(...spots.map(s => s.wide)) - pad * 2 - 8);
+	const mid = spots.reduce((n, s) => n + s.at[1], 0) / spots.length - 28 * unit;
+	const seen = (i: number) => clamp(named * spots.length * 1.3 - i, 0, 1);
+	spots.forEach(({ c, at, wide }, i) => {
+		if (!seen(i)) return;
+		const y = mid + (i - (spots.length - 1) / 2) * row;
+		ctx.globalAlpha = seen(i);
+		ctx.beginPath(); ctx.moveTo(...at); ctx.lineTo(left - pad, y); ctx.strokeStyle = INK; ctx.lineWidth = 2.6 * unit; ctx.stroke();
+		ctx.beginPath(); ctx.roundRect(left - pad, y - row * 0.44, wide + pad * 2, row * 0.88, size * 0.32); ctx.fillStyle = YELLOW; ctx.fill();
+		ctx.fillStyle = INK; ctx.fillText(c.name, left, y + size * 0.05);
+		ctx.globalAlpha = 1;
+	});
+	spots.forEach(({ at }, i) => { if (seen(i)) pin(at[0], at[1], 20 * (1 + 0.35 * Math.sin(seen(i) * Math.PI)), seen(i)); });
+}
+
+// --- the tour ---------------------------------------------------------------
+function go(next: number) {
+	closeList();
+	index = next >= stops.length || next < -1 ? (next < -1 ? stops.length - 1 : -1) : next;
+	if (index < 0) laps++;
+	const stop = stops[index];
+	from = view; to = stop ? { at: stop.center, zoom: stop.zoom } : WHOLE;
+	leftAt = performance.now(); named = 0; stayed = 0;
+	$('stop-count').textContent = stop ? `Stop ${index + 1} of ${stops.length}` : 'Makers have learned here';
+	$('stop-title').textContent = stop ? stop.title : summary;
+	$('stop-places').replaceChildren(...(stop?.cities ?? []).map(place));
+	[...$('dots').children].forEach((d, i) => d.classList.toggle('on', i <= index));
+	if (still) { view = to; named = 1; render(); }
+}
+/** A place name in the panel; a button when it has classes to open. */
+function place(c: City) {
+	const n = classes.filter(k => k.city === c.name).length;
+	return el('li', {}, n ? el('button', { onclick: () => openList(c.name) }, `${c.name}: ${n} ${n === 1 ? 'class' : 'classes'}`) : c.name);
+}
+function play(on: boolean) { playing = on; $('play').textContent = on ? 'Pause' : 'Play'; }
+
+function frame(now: number) {
+	requestAnimationFrame(frame);
+	const dt = Math.min(60, now - last); last = now;
+	if (still || doors?.open) return;
+	const p = Math.min(1, (now - leftAt) / TRAVEL_MS);
+	if (p < 1) {
+		const e = ease(p), far = geoDistance(from.at, to.at);
+		// Pull back on the way, so a long hop shows the world going by.
+		const lift = Math.sin(e * Math.PI) * Math.max(0, Math.min(from.zoom, to.zoom) - 0.9) * Math.min(1, far);
+		view = { at: geoInterpolate(from.at, to.at)(e), zoom: from.zoom + (to.zoom - from.zoom) * e - lift };
+	} else {
+		named = Math.min(1, named + dt / NAME_MS);
+		if (index < 0 && playing) view = { at: [view.at[0] - dt * 0.022, view.at[1]], zoom: 1 };
+		if (playing) stayed += dt;
+	}
+	render();
+	if (playing && stayed > (index >= 0 ? STAY_MS : laps > 1 ? SPIN_MS : FIRST_SPIN_MS)) go(index + 1);
+}
+
+let grab: { x: number; y: number; at: Point } | null = null;
+canvas.addEventListener('pointerdown', e => { grab = { x: e.clientX, y: e.clientY, at: view.at }; canvas.setPointerCapture(e.pointerId); play(false); });
+canvas.addEventListener('pointermove', e => {
+	if (!grab) return;
+	const turn = 57 / radius(view.zoom);
+	view = to = { at: [grab.at[0] - (e.clientX - grab.x) * turn, clamp(grab.at[1] + (e.clientY - grab.y) * turn, -80, 80)], zoom: view.zoom };
+	leftAt = -Infinity;
+	render();
+});
+for (const end of ['pointerup', 'pointercancel'] as const) canvas.addEventListener(end, () => { grab = null; });
+
+// --- the class list for one city ---------------------------------------------
+let listed = '', year: string | null = null;
+function openList(city: string) { listed = city; year = null; play(false); drawList(); list.querySelector<HTMLElement>('a, button')?.focus(); }
+function closeList() { list.hidden = true; }
 function drawList() {
-	const parts: HTMLElement[] = [];
+	const mine = classes.filter(c => c.city === listed && (!year || c.year === year))
+		.sort((a, b) => b.year.localeCompare(a.year) || a.school.localeCompare(b.school) || a.id.localeCompare(b.id));
+	const parts: HTMLElement[] = [el('h2', {}, listed)];
 	if (year) parts.push(el('button', { class: 'pill', onclick: () => { year = null; drawList(); } }, `${year} ✕`));
-	for (const pin of listed) {
-		const list = pin.classes.filter(c => !year || c.year === year)
-			.sort((a, b) => b.year.localeCompare(a.year) || a.school.localeCompare(b.school) || a.id.localeCompare(b.id));
-		if (year && !list.length) continue;
-		parts.push(el('h2', {}, pin.city));
-		if (!list.length) parts.push(el('p', {}, 'We’ve taught here.'));
-		for (const school of new Set(list.map(c => c.school))) {
-			parts.push(el('h3', {}, school), el('ul', {}, ...list.filter(c => c.school === school).map(c => el('li', {},
-				el('a', { href: `/class/${c.id}/` }, c.name),
-				...(year ? [] : [el('button', { onclick: () => { year = c.year; drawList(); } }, c.year)])))));
-		}
+	for (const school of new Set(mine.map(c => c.school))) {
+		parts.push(el('h3', {}, school), el('ul', {}, ...mine.filter(c => c.school === school).map(c => el('li', {},
+			el('a', { href: `/class/${c.id}/` }, c.name),
+			...(year ? [] : [el('button', { onclick: () => { year = c.year; drawList(); } }, c.year)])))));
 	}
 	parts.push(el('button', { class: 'quiet', onclick: closeList }, 'Close'));
-	flyout.replaceChildren(...parts);
-	flyout.hidden = false;
-	flyout.scrollTop = 0;
+	list.replaceChildren(...parts);
+	list.hidden = false;
+	list.scrollTop = 0;
 }
 
-function home() { closeList(); opened = new Set(); glide(HOME()); }
-$('whole').onclick = home;
-document.addEventListener('keydown', e => { if (e.key === 'Escape') flyout.hidden ? home() : closeList(); });
-new ResizeObserver(() => { cancelAnimationFrame(tween); opened = new Set(); view = HOME(); render(); }).observe(map);
+// --- controls ---------------------------------------------------------------
+$('play').onclick = () => play(!playing);
+$('next').onclick = () => go(index + 1);
+$('prev').onclick = () => go(index - 1);
+document.getElementById('choose')?.addEventListener('click', () => doors?.showModal());
+document.getElementById('doors-close')?.addEventListener('click', () => doors?.close());
+document.addEventListener('keydown', e => {
+	if (doors?.open || (e.target as HTMLElement).closest('a, input')) return;
+	if (e.key === 'ArrowRight' || e.key === 'PageDown') go(index + 1);
+	else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(index - 1);
+	else if (e.key === 'Escape') { if (list.hidden) go(-1); else closeList(); }
+});
+new ResizeObserver(() => {
+	W = canvas.clientWidth; H = canvas.clientHeight;
+	unit = clamp(Math.min(W / 1600, H / 800), 0.45, 1.6);
+	const sharp = Math.min(2, devicePixelRatio || 1);
+	canvas.width = W * sharp; canvas.height = H * sharp;
+	ctx.setTransform(sharp, 0, 0, sharp, 0, 0);
+	render();
+}).observe(canvas);
+
+$('dots').append(...stops.map(() => el('i')));
+play(playing);
+if (still) $('play').hidden = true;
+go(-1);
+document.fonts.ready.then(() => { leftAt = -Infinity; requestAnimationFrame(frame); });

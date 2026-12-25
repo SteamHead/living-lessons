@@ -22,7 +22,10 @@
     "@astrojs/cloudflare": "^14.3.1",
     "@fontsource-variable/montserrat": "^5.3.1",
     "@fontsource/varela-round": "^5.3.1",
-    "astro": "^7.3.2"
+    "astro": "^7.3.2",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "wrangler": "^4.177.0"

@@ -4,7 +4,7 @@ For the person at the front of the room.
 
 ## Before class
 
-1. Open the classroom site and click your class.
+1. Open the classroom site, click **Choose a class**, then click your class.
 2. In the class journal, click a grey **Choose a lesson** box. **Plan** queues
    it for later; **Teach now** starts it.
 3. Press **F** for full screen.
