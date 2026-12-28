@@ -22,3 +22,6 @@ need James's review.
 
 New material ids: marbles, modeling-clay, cups, dc-motors, motor-wheels,
 motor-fans, battery-holders, zip-ties.
+
+**Printables:** each lesson has English-only handouts in `printables/`, made from
+the Family Maker Day kit originals and printed from the site (D37).

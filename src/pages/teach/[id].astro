@@ -4,6 +4,7 @@ import StageLayout from '../../layouts/StageLayout.astro';
 import { getCollection } from 'astro:content';
 import { PHASES, blocks, buildLesson, sections } from '../../lib/lesson';
 import { getClasses, getSkills, inlineJson } from '../../lib/catalog';
+import { printables } from '../../lib/printables';
 import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths = (async () =>
@@ -20,6 +21,10 @@ const lesson = buildLesson(hex.body ?? '', {
   protocolTitle: id => protocols.find(p => p.data.id === id)!.data.title,
 });
 const shareWith = lesson.protocol ?? 'partner-share';
+if (printables[d.id]) {
+  const first = lesson.slides.find(s => s.phase === 'Mini-Lesson')!;
+  first.notes.push({ label: 'Handouts', html: `<p><a href="/print/${d.id}/" target="_blank">Print the handouts</a></p>` });
+}
 const skills = await getSkills();
 const classes = await getClasses();
 
