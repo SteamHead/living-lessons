@@ -3,9 +3,11 @@
     "Where SteamHead has taught. This file drives the Atlas map's country labels,",
     "region highlights, and city dots. Edit it, then re-run `npm run build`.",
     "",
-    "James's list as of 2026-09-02; the Big Island and UK gaps are now filled.",
-    "Istanbul and Astana are confirmed for December 2026 but have not happened",
-    "yet, so they stay status:planned (hollow outline) until they have.",
+    "James's list as of 2026-12-24. Astana was taught in December 2026.",
+    "",
+    "The front page's globe tour reads `cities` and `tour`. Each `tour` stop names",
+    "its cities; `zoom` 1 shows the whole globe and higher is closer. A city left out",
+    "of `tour` still gets a stop of its own at the end, so adding one is a single line.",
     "",
     "highlight:  'regions' = fill only the listed admin-1 units (big countries)",
     "            'whole'   = fill the whole country (small countries)",
@@ -77,11 +79,7 @@
       "label_at": [-8, 28], "leader": true
     },
     {
-      "iso_n3": "792", "label": "Turkey", "highlight": "whole", "status": "planned",
-      "label_at": [37, 41], "leader": true
-    },
-    {
-      "iso_n3": "398", "label": "Kazakhstan", "highlight": "whole", "status": "planned",
+      "iso_n3": "398", "label": "Kazakhstan", "highlight": "whole", "status": "taught",
       "label_at": [66, 48]
     }
   ],
@@ -96,8 +94,7 @@
     { "name": "Brownsville",    "iso_n3": "840", "lat": 25.902, "lng":  -97.498, "status": "taught" },
     { "name": "Boston",         "iso_n3": "840", "lat": 42.360, "lng":  -71.058, "status": "taught" },
     { "name": "Kailua-Kona",       "iso_n3": "840", "lat": 19.639, "lng": -155.997, "status": "taught" },
-    { "name": "Holualoa",          "iso_n3": "840", "lat": 19.621, "lng": -155.949, "status": "taught",
-      "check": "James wrote 'hulua loa'. Holualoa is the town above Kailua-Kona — correct this if it is the wrong place." },
+    { "name": "Holualoa",          "iso_n3": "840", "lat": 19.621, "lng": -155.949, "status": "taught" },
     { "name": "Honaunau-Napoopoo", "iso_n3": "840", "lat": 19.425, "lng": -155.896, "status": "taught" },
     { "name": "Lisbon",         "iso_n3": "620", "lat": 38.722, "lng":   -9.139, "status": "taught" },
     { "name": "Madrid",         "iso_n3": "724", "lat": 40.417, "lng":   -3.704, "status": "taught" },
@@ -106,8 +103,7 @@
     { "name": "Cambridge",     "iso_n3": "826", "lat": 52.205, "lng":    0.119, "status": "taught" },
     { "name": "Prague",         "iso_n3": "203", "lat": 50.076, "lng":   14.437, "status": "taught" },
     { "name": "Brno",           "iso_n3": "203", "lat": 49.195, "lng":   16.608, "status": "taught" },
-    { "name": "Istanbul",       "iso_n3": "792", "lat": 41.008, "lng":   28.978, "status": "planned", "when": "2026-12" },
-    { "name": "Astana",         "iso_n3": "398", "lat": 51.169, "lng":   71.449, "status": "planned", "when": "2026-12" },
+    { "name": "Astana",         "iso_n3": "398", "lat": 51.169, "lng":   71.449, "status": "taught" },
     { "name": "Thimphu",        "iso_n3": "064", "lat": 27.472, "lng":   89.639, "status": "taught" },
     { "name": "Colombo",        "iso_n3": "144", "lat":  6.927, "lng":   79.861, "status": "taught" },
     { "name": "Beijing",        "iso_n3": "156", "lat": 39.904, "lng":  116.407, "status": "taught" },
@@ -120,6 +116,23 @@
     { "name": "Jakarta",        "iso_n3": "360", "lat": -6.208, "lng":  106.846, "status": "taught" }
   ],
 
+  "tour": [
+    {"title": "California, USA", "cities": ["San Francisco", "San Marcos", "Yucca Valley"], "zoom": 2.7},
+    {"title": "Arizona and Texas, USA", "cities": ["Tucson", "Houston", "Brownsville"], "zoom": 2.2},
+    {"title": "Massachusetts, USA", "cities": ["Boston"], "zoom": 1.9},
+    {"title": "United Kingdom", "cities": ["Cambridge", "London", "Hackney"], "zoom": 4.1},
+    {"title": "Portugal and Spain", "cities": ["Lisbon", "Madrid"], "zoom": 3},
+    {"title": "Czechia", "cities": ["Prague", "Brno"], "zoom": 3.8},
+    {"title": "Kazakhstan", "cities": ["Astana"], "zoom": 1.7},
+    {"title": "Bhutan", "cities": ["Thimphu"], "zoom": 2.2},
+    {"title": "Sri Lanka", "cities": ["Colombo"], "zoom": 2.2},
+    {"title": "Indonesia", "cities": ["Jakarta"], "zoom": 1.7},
+    {"title": "Vietnam", "cities": ["Ho Chi Minh City"], "zoom": 1.9},
+    {"title": "China", "cities": ["Beijing", "Fuzhou", "Guangzhou", "Shenzhen"], "zoom": 2.1},
+    {"title": "South Korea", "cities": ["Seoul", "Busan"], "zoom": 3.8},
+    {"title": "Hawaii, USA", "cities": ["Kailua-Kona", "Holualoa", "Honaunau-Napoopoo"], "zoom": 6.3},
+    {"title": "Alberta, Canada", "cities": ["Calgary"], "zoom": 1.8}
+  ],
   "oceans": [
     { "label": "PACIFIC OCEAN",  "at": [-138, -12] },
     { "label": "ATLANTIC OCEAN", "at": [-40, 32]  },

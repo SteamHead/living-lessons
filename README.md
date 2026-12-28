@@ -28,7 +28,7 @@ chart fill in. See [CLAUDE-CODE-HANDOFF.md](CLAUDE-CODE-HANDOFF.md).
 | `design/design-brief.md` | Design brief for the projected interface |
 | `design/tokens.css` | SteamHead brand tokens + provisional Living Lessons additions |
 | `design/explorations/` | Static HTML prototypes, kept as visual reference rather than ported |
-| `design/atlas/` | The generated world base map for the Atlas: build script, inputs, outputs. [Rationale](design/atlas/_README.md). |
+| `design/atlas/` | The list of places taught, which drives the globe, and a generated flat world map. [Rationale](design/atlas/_README.md). |
 | `docs/decisions.md` | Running architecture & taxonomy decision log |
 | `docs/project-instructions.md` | Instructions for the Claude planning project |
 | `docs/legacy/` | Scans of the printed curriculum that predates this system. Not canonical — historical source only. [What's in it](docs/legacy/_README.md). |

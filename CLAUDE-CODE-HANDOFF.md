@@ -17,6 +17,8 @@ screens. The look and interactions are already prototyped in
 
 ## STATUS: Milestone 2 is BUILT, awaiting James's classroom test (2026-12-24)
 
+The front page is now a globe: [changelog](docs/changelog-2026-12-25.md) (D38).
+
 The loop a teacher needs works end to end: Atlas → Class Page → Stage Rail →
 award badges → chart. What was built, what was left out and why:
 [docs/changelog-2026-12-24.md](docs/changelog-2026-12-24.md) and its

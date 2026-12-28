@@ -157,17 +157,34 @@ figcaption { font-size: 1.2rem; margin-top: .6rem; }
 .check input { width: 1.2rem; height: 1.2rem; }
 
 /* ---------- the front door ---------- */
-.atlas main { display: grid; }
-.map { position: relative; overflow: hidden; background: var(--ocean); width: 100%; aspect-ratio: 1920 / 867; max-width: calc((100dvh - 7.5rem - var(--rows) * 4.6rem) * 2.2145); margin: 0 auto; }
-@media (min-width: 701px) { .map { border-radius: 1.2rem; width: calc(100% - 3rem); } }
-#basemap { width: 100%; display: block; transform-origin: 0 0; }
-#pins { position: absolute; inset: 0; pointer-events: none; }
-.pin { position: absolute; transform: translate(-50%, -50%); background: none !important; box-shadow: none !important; padding: 0; min-height: 0; flex-direction: column; gap: .1rem; pointer-events: auto; }
-.pin .hex { clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); width: 44px; height: 50px; display: grid; place-items: center; background: var(--sh-orange); font: 1.05rem var(--sh-font-heading); }
-.pin:hover .hex { background: var(--sh-yellow); }
-.pin .label { background: var(--card); border-radius: .3rem; padding: .05rem .4rem; font-size: .7rem; white-space: nowrap; }
-#whole { position: absolute; left: 1rem; top: 1rem; }
-.flyout { position: absolute; right: 1rem; top: 1rem; bottom: 1rem; width: min(24rem, calc(100% - 2rem)); overflow: auto; background: var(--card); border-radius: 1rem; padding: 1rem 1.3rem; height: fit-content; max-height: calc(100% - 2rem); }
+/* Night colours come from the Atlas base map (design/atlas), so land we have
+   taught in glows and the yellow pins carry to the back row. */
+:root { --night: #15454f; --night-deep: #0f343c; --night-sea: #2f8296; --night-land: #7e9c98; --night-here: #f4eee0; --night-ink: #1b2528; }
+.atlas { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--night); color: #fff; overflow: hidden; }
+.atlas .bar { background: var(--night-deep); }
+.atlas .bar a:not(.button), .atlas .credit a { color: #fff; }
+.go { background: var(--sh-yellow); font-size: 1.05rem; padding: .7rem 1.4rem; text-decoration: none; box-shadow: none; }
+.atlas main { position: relative; min-height: 0; }
+#globe { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+#globe:active { cursor: grabbing; }
+.panel { position: absolute; left: 0; top: 0; width: min(36%, 34rem); padding: 1.4rem 1.6rem 1.6rem 1.5rem; background: var(--night-deep); border-radius: 0 0 1.6rem 0; }
+.panel p { color: var(--sh-yellow); font-size: 1.15rem; }
+.panel h2 { font-size: clamp(1.7rem, 3.4vw, 3.6rem); line-height: 1.1; }
+.panel ul { list-style: none; padding: 0; margin-top: .6rem; font-size: clamp(1rem, 1.5vw, 1.6rem); }
+.panel li button { font-size: inherit; margin: .15rem 0; background: var(--night); color: #fff; box-shadow: none; }
+.tourbar { display: flex; align-items: center; gap: .6rem; padding: .7rem 1.5rem; background: var(--night-deep); }
+.tourbar button { background: var(--night); color: #fff; box-shadow: none; min-width: 3rem; }
+#play { min-width: 5.5rem; }
+.dots { display: flex; gap: .4rem; margin-left: .8rem; }
+.dots i { width: .8rem; height: .8rem; border-radius: 50%; background: var(--night-land); opacity: .5; }
+.dots i.on { background: var(--sh-yellow); opacity: 1; }
+.atlas :focus-visible { outline-color: #fff; }
+#doors { width: min(94vw, 88rem); border: 0; border-radius: 1.4rem; padding: 1.8rem; background: var(--sh-light); color: var(--ink); }
+#doors[open] { display: grid; gap: 1.2rem; justify-items: stretch; }
+#doors::backdrop { background: rgb(15 52 60 / .8); }
+#doors :focus-visible, .flyout :focus-visible { outline-color: var(--ink); }
+#doors-close { justify-self: end; }
+.flyout { position: absolute; color: var(--ink); z-index: 1; right: 1rem; top: 1rem; bottom: 1rem; width: min(24rem, calc(100% - 2rem)); overflow: auto; background: var(--card); border-radius: 1rem; padding: 1rem 1.3rem; height: fit-content; max-height: calc(100% - 2rem); }
 .flyout h2 { font-size: 1.3rem; margin-top: .6rem; }
 .flyout h2:first-child { margin-top: 0; }
 .flyout h3 { font-size: .95rem; color: var(--soft); margin-top: .5rem; }
@@ -175,13 +192,11 @@ figcaption { font-size: 1.2rem; margin-top: .6rem; }
 .flyout li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
 .flyout li button { box-shadow: none; background: var(--sh-light); font-size: .75rem; }
 .pill { background: var(--sh-yellow); }
-.doors { padding: 1rem 1.5rem 2rem; display: grid; gap: 1rem; }
 .door-row { display: flex; align-items: center; gap: .6rem 1.2rem; }
 .door-row h2 { font-size: 1.2rem; min-width: 11rem; }
 .door-row small { display: block; font: 600 .8rem var(--body); color: var(--soft); }
-.door-row p { flex: 3; font-size: .9rem; }
 .doors-list { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.4rem, 1fr)); gap: .6rem; }
-.credit { padding: 0 1.5rem 1.2rem; font-size: .8rem; color: var(--soft); }
+.credit { margin-left: auto; font-size: .75rem; color: #d5e2e4; text-align: right; }
 .door { max-width: 15rem; line-height: 1.15; display: flex; align-items: center; gap: .6rem; background: var(--sh-yellow); text-decoration: none; border-radius: .8rem; padding: .5rem; min-height: 52px; }
 .door:hover { background: var(--sh-orange); }
 .door b { clip-path: var(--hexagon); background: var(--card); width: 3rem; height: 2.6rem; display: grid; place-items: center; flex: none; white-space: nowrap; font: 1.1rem var(--sh-font-heading); }
@@ -197,8 +212,8 @@ figcaption { font-size: 1.2rem; margin-top: .6rem; }
   .chart, .wing-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chart { grid-template-columns: minmax(0, 1fr); } .column { grid-template-columns: 1fr 1fr; } .column h3 { grid-column: 1 / -1; text-align: left; }
   .ladder li { grid-template-columns: 1fr; gap: .2rem; } .picks li { flex-wrap: wrap; } .picks li div { flex-basis: 100%; }
-  .door-row { flex-wrap: wrap; } .door-row h2, .door-row p, .doors-list { flex: 1 0 100%; }
-  .pin .label { display: none; } .pin .hex { width: 28px; height: 32px; font-size: .8rem; }
+  .door-row { flex-wrap: wrap; } .door-row h2, .doors-list { flex: 1 0 100%; }
+  .panel { width: 100%; border-radius: 0; padding: .8rem 1rem; } .tourbar { flex-wrap: wrap; padding-inline: 1rem; } .dots { display: none; } .credit { flex: 1 0 100%; text-align: left; margin: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .slide:not([hidden]) { animation: arrive .18s ease-out; }

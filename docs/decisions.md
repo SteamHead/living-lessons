@@ -106,7 +106,7 @@ The Atlas's placeholder art (six blobby SVG paths on a fake equirectangular grid
 - **Prototype:** `design/explorations/nav-shell-v3.vs.opushigh.html` (v2 with the real map wired in) and `design/explorations/atlas-map-preview.html` (framing comparison, legibility test, pin registration check).
 - **Known issue, deferred:** San Francisco and San Marcos are ~25px apart at world scale, so their hex pins overlap. The fix is pin **clustering** (merge pins closer than ~70px into one with a combined count, flyout lists both cities), not nudging — the displacement needed to separate two 54px hexes would put a pin in Mexico. Pin behaviour, not map, so it gets its own round.
 
-## D27 — The Atlas navigates by click-to-zoom; class lists filter by school year (DECIDED, 2026-09-02)
+## D27 — The Atlas navigates by click-to-zoom; class lists filter by school year (SUPERSEDED by D38; the year filter stays)
 Resolves D26's deferred pin-overlap issue and replaces the manual zoom ladder. Prototype: `design/explorations/nav-shell-v3.vs.opushigh.html`.
 - **Two clicks reach a class, always.** Click a pin that overlaps others → the map zooms to open that group up. Click a pin standing on its own → the map zooms to it. Either way the *second* click on a pin that is now clear of its neighbours opens the class list.
 - **Pins group by SCREEN distance, not by city.** Anything within ~68px (the hex is 54px wide) draws as one group pin with the combined class count and a "3 places" label. Groups therefore dissolve as you zoom, which is what makes the same click both zoom and split. This supersedes D26's "merge pins closer than ~70px" note and D21's city-level pinning is unchanged underneath — a group is a display concern, not a data one.
@@ -156,6 +156,13 @@ D21 puts badge grants in Cloudflare D1. That needs a database and sign-in, and c
 
 ## D37 — Lesson handouts are web pages, not PDFs (DECIDED by James, 2026-12-24)
 Handouts live as plain HTML in `printables/` and print from `/print/<hexagon id>/`. A merge publishes them, nobody uploads files by hand, and changes can be reviewed line by line. Rejected: PDFs in Cloudflare R2 (a person has to upload every version) and PDFs in this repo (the org rule keeps binary documents out). **The cost:** the result depends on the visitor's print settings, so the page asks for 100% scale. "Save as PDF" in the print window covers anyone who needs a file. Rules: `printables/_README.md`.
+
+## D38 — The Atlas is a globe that tours every place (DECIDED by James, 2026-12-25)
+Supersedes D27 and the front-page use of D26's flat map. Grouping pins by screen distance turned 28 places into about seven blobs, so students could not see where the lessons had happened. The front page is now a globe that turns once, then stops at each region, zooms until the places separate, and names them. Alternatives shown to James: a flat map naming every place, and a hexagon tile world.
+- **The route is data.** `tour` in `design/atlas/places.json` lists the stops. A new city needs only its own line; it gets a stop by itself.
+- **Classes moved behind one "Choose a class" button,** because the globe needs the whole screen to carry to the back row. This costs one more click, which James accepted. Places with classes also open their list from the stop's panel.
+- **Reduced motion:** the globe stands still and moves only when someone steps it.
+- Astana counts as taught (December 2026). Istanbul was not taught, so it is off the list.
 
 ## Open questions (carried forward)
 - How many HHH skills appear on a class chart at once — all badges, or domain view that zooms into badges.

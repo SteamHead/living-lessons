@@ -1,9 +1,9 @@
 ---
-/* The front door. The Atlas (D26, D27) for the story of where we've taught,
-   and the classes underneath it, one click away, for walking in at 10:42. */
+/* The front door. The globe (D38) for the story of where we've taught, and the
+   classes one click away, for walking in at 10:42. */
 import StageLayout from '../layouts/StageLayout.astro';
 import { getClasses, inlineJson } from '../lib/catalog';
-import mapUrl from '../../design/atlas/atlas-map-pacific.svg?url';
+import { buildTour } from '../lib/tour';
 import places from '../../design/atlas/places.json';
 
 const classes = await getClasses();
@@ -16,48 +16,61 @@ const rows = [...new Set(active.map(c => `${c.school}|${c.year}`))].map(key => {
   const list = active.filter(c => `${c.school}|${c.year}` === key);
   return { school: list[0].school, year: list[0].year, list };
 });
-// The map gives up height for each line of buttons (six to a line on a projector).
-const lines = rows.reduce((n, r) => n + Math.ceil(r.list.length / 6), 0);
 
-const taught = places.cities.filter(c => c.status === 'taught').map(c => ({ city: c.name, lat: c.lat, lng: c.lng }));
-const pins = new Map(taught.map(c => [c.city, { ...c, classes: [] as { id: string; name: string; school: string; year: string }[] }]));
-for (const c of classes.filter(c => !c.demo)) {
-  if (!pins.has(c.city)) pins.set(c.city, { city: c.city, lat: c.lat, lng: c.lng, classes: [] });
-  pins.get(c.city)!.classes.push({ id: c.id, name: c.name, school: c.school, year: c.year });
-}
-const data = { pins: [...pins.values()] };
+const stops = buildTour(places.cities, places.tour);
+const cities = stops.flatMap(s => s.cities);
+const summary = `${cities.length} places in ${new Set(cities.map(c => c.iso_n3)).size} countries`;
+const known = new Set(cities.map(c => c.name));
+const lost = classes.find(c => !c.demo && !known.has(c.city));
+if (lost) throw new Error(`Class "${lost.id}" is in ${lost.city}, which is not a taught city in design/atlas/places.json. Add it there so it appears on the globe.`);
+const data = {
+  stops, summary,
+  classes: classes.filter(c => !c.demo).map(c => ({ id: c.id, name: c.name, school: c.school, year: c.year, city: c.city })),
+};
 ---
 
 <StageLayout title="Choose a class" screen="atlas">
   <header class="bar">
     <h1>Living Lessons</h1>
-    <p class="where">Where SteamHead has taught</p>
     <nav><a href="/hexagons/">Lesson library</a><a href="/skills/">Skills</a></nav>
+    {active.length === 1
+      ? <a class="button go" href={`/class/${active[0].id}/`}>{active[0].demo ? 'Try the sample class' : active[0].name}</a>
+      : active.length > 1 && <button class="go" id="choose">Choose a class</button>}
   </header>
   <main>
-    <div class="map" id="map" style={`--rows:${lines}`}>
-      <img id="basemap" src={mapUrl} alt="World map with the places SteamHead has taught in yellow" />
-      <div id="pins"></div>
-      <button id="whole" hidden>↺ Whole world</button>
-      <div class="flyout" id="flyout" hidden></div>
-    </div>
-    <section class="doors" aria-label="Classes">
+    <canvas id="globe" role="img" aria-label={`A globe that stops at each place SteamHead has taught: ${summary}.`}></canvas>
+    <section class="panel" aria-label="This stop">
+      <p id="stop-count">Makers have learned here</p>
+      <h2 id="stop-title">{summary}</h2>
+      <ul id="stop-places"></ul>
+    </section>
+    <div class="flyout" id="flyout" hidden></div>
+    <noscript><p class="panel">{cities.map(c => c.name).join(', ')}</p></noscript>
+  </main>
+  <footer class="tourbar">
+    <button id="prev" aria-label="Previous stop">←</button>
+    <button id="play">Pause</button>
+    <button id="next" aria-label="Next stop">→</button>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <p class="credit">
+      Made by <a href="https://steamhead.space">SteamHead</a>. Lessons are
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: copy them, change them, share them the same way.
+      <a href="https://github.com/SteamHead/living-lessons">Source on GitHub</a>.
+    </p>
+  </footer>
+  {active.length > 1 && (
+    <dialog id="doors" aria-label="Choose a class">
       {rows.map(r => (
         <div class="door-row">
           <h2>{r.school}{r.year && <small>{r.year}</small>}</h2>
           <div class="doors-list">
             {r.list.map(c => <a class="door" href={`/class/${c.id}/`}><b>{c.grade}{'section' in c && c.section}</b><span>{c.name}</span></a>)}
           </div>
-          {r.list[0].demo && <p>{r.list[0].blurb}</p>}
         </div>
       ))}
-    </section>
-    <p class="credit">
-      Made by <a href="https://steamhead.space">SteamHead</a>. Lessons are
-      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: copy them, change them, share them the same way.
-      <a href="https://github.com/SteamHead/living-lessons">Source on GitHub</a>.
-    </p>
-  </main>
+      <button class="quiet" id="doors-close">Back to the globe</button>
+    </dialog>
+  )}
   <script type="application/json" id="data" set:html={inlineJson(data)} />
   <script>import '../client/atlas';</script>
 </StageLayout>

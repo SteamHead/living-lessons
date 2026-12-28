@@ -1,5 +1,10 @@
 # design/atlas — the Atlas base map
 
+> **Since D38 (2026-12-25) the front page is a globe, not this flat map.** The
+> globe reads `places.json` directly (`src/client/atlas.ts`), so adding a place
+> there is enough for the site. The flat SVGs are kept for print and other uses,
+> and still need `npm run build` after an edit.
+
 The generated world map behind **The Atlas**, the Living Lessons landing screen
 where a teacher picks a class. It replaces the blobby placeholder art that
 `nav-shell-v1`/`v2` used.
