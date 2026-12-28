@@ -21,7 +21,8 @@ The loop a teacher needs works end to end: Atlas → Class Page → Stage Rail �
 award badges → chart. What was built, what was left out and why:
 [docs/changelog-2026-12-24.md](docs/changelog-2026-12-24.md) and its
 [(b) follow-up](docs/changelog-2026-12-24b.md).
-Decisions: D33–D36. Milestone 3 is the shared database (D1) and sign-in, which
+Decisions: D33–D36. Both sites are live and publish from `main`: see `CLAUDE.md`,
+under Stack. Milestone 3 is the shared database (D1) and sign-in, which
 replaces one file, `src/lib/records.ts`.
 
 ## Milestone 1 is COMPLETE (2026-09-13)

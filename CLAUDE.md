@@ -62,7 +62,21 @@ Cloudflare D1/R2, never in git (D3) — and is deferred past the first milestone
   pattern to copy.
 - **Cloudflare account ID `068bd0bae77f7c068677cd14996466fe`.** `wrangler login`
   can see two accounts — confirm the target account before any deploy.
-- **Deploy auth is a scoped API token, not OAuth** (D32). `wrangler login`
+- **Merging to `main` publishes both sites** through Workers Builds (since
+  2026-12-24). There is no separate deploy step.
+
+  | | Public | Classroom |
+  |---|---|---|
+  | Address | `sessions.steamhead.space` | `classroom.steamhead.space` |
+  | Worker | `living-lessons` | `living-lessons-classroom` |
+  | Build command | `npm run build` | `npm run build:classroom`, with `CLOUDFLARE_ENV=classroom` |
+  | Who can open it | anyone | only people on its Cloudflare Access list |
+  | Preview link on each pull request | yes | no |
+
+  The classroom Access app covers the whole Worker, so it protects any address
+  that Worker gets. Never remove it.
+- **A deploy by hand uses a scoped API token, not OAuth** (D32), and is only a
+  fallback now. `wrangler login`
   grants near-total account access and needs a browser, which a headless box
   does not have. Use an *Edit Cloudflare Workers* token in
   `~/.cloudflare-token` (chmod 600, outside the repo) and `source` it before
