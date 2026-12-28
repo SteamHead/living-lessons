@@ -15,6 +15,10 @@
 	// Build it with: CLOUDFLARE_ENV=classroom npm run build:classroom
 	"env": {
 		"classroom": {
+			// One address only: browser records are tied to it (D36). Its sign-in
+			// (Cloudflare Access) lives in Cloudflare, not in this file.
+			"workers_dev": false,
+			"preview_urls": false,
 			"assets": {
 				"directory": "./dist",
 				"binding": "ASSETS"
