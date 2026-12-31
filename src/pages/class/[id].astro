@@ -5,6 +5,7 @@
 import StageLayout from '../../layouts/StageLayout.astro';
 import { getCollection } from 'astro:content';
 import { STAGES, WINGS, getClasses, getSkills, inlineJson } from '../../lib/catalog';
+import { printables } from '../../lib/printables';
 import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths = (async () =>
@@ -16,7 +17,7 @@ const skills = await getSkills();
 const hexagons = (await getCollection('hexagons'))
   .filter(h => h.data.status !== 'retired')
   .sort((a, b) => a.data.title.localeCompare(b.data.title))
-  .map(({ data: d }) => ({ id: d.id, title: d.title, grades: d.grades, sessions: d.sessions, time: d.build_time, badges: d.badges }));
+  .map(({ data: d }) => ({ id: d.id, title: d.title, grades: d.grades, sessions: d.sessions, time: d.build_time, badges: d.badges, print: d.id in printables }));
 const data = { classId: c.id, grade: c.grade, demo: c.demo, skills, hexagons };
 const where = c.demo ? 'Sample class' : `${c.school} · ${c.year}`;
 ---
@@ -32,7 +33,7 @@ const where = c.demo ? 'Sample class' : `${c.school} · ${c.year}`;
     <section aria-labelledby="chart-h">
       <div class="chart-head">
         <h2 id="chart-h">What our class can do</h2>
-        <p class="key"><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span> how deep we've gone <b class="times">×3</b> times we've practiced</p>
+        <p class="key"><span><span class="pips"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span> how deep we've gone</span> <span><b class="times">×3</b> times we've practiced</span></p>
       </div>
       <div class="chart">
         {STAGES.map(stage => (
@@ -79,6 +80,11 @@ const where = c.demo ? 'Sample class' : `${c.school} · ${c.year}`;
   <dialog id="card" aria-labelledby="card-h"><form method="dialog">
     <h2 id="card-h"></h2><p id="card-sum"></p><ol class="ladder" id="card-levels"></ol>
     <div class="closebar"><button class="primary">Close</button></div>
+  </form></dialog>
+
+  <dialog id="lesson" aria-labelledby="lesson-h"><form method="dialog">
+    <h2 id="lesson-h"></h2><p id="lesson-when"></p><ol class="ladder" id="lesson-badges"></ol>
+    <div class="closebar" id="lesson-links"></div>
   </form></dialog>
 
   <dialog id="picker" aria-labelledby="picker-h"><form method="dialog">

@@ -161,6 +161,7 @@ Handouts live as plain HTML in `printables/` and print from `/print/<hexagon id>
 Supersedes D27 and the front-page use of D26's flat map. Grouping pins by screen distance turned 28 places into about seven blobs, so students could not see where the lessons had happened. The front page is now a globe that turns once, then stops at each region, zooms until the places separate, and names them. Alternatives shown to James: a flat map naming every place, and a hexagon tile world.
 - **The route is data.** `tour` in `design/atlas/places.json` lists the stops. A new city needs only its own line; it gets a stop by itself.
 - **Classes moved behind one "Choose a class" button,** because the globe needs the whole screen to carry to the back row. This costs one more click, which James accepted. Places with classes also open their list from the stop's panel.
+- **Places can be tapped (James, 2026-12-31).** At its stop, a pin or label opens a card: the city's classes on the classroom site, or "We've taught here" if it has none on file. On the public site the card offers the sample class and the lesson library, and names no school or class. A pin seen from further off takes the globe to that stop first.
 - **Reduced motion:** the globe stands still and moves only when someone steps it.
 - Astana counts as taught (December 2026). Istanbul was not taught, so it is off the list.
 

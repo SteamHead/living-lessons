@@ -13,7 +13,8 @@ interface Klass { id: string; name: string; school: string; year: string; city: 
 type Point = [number, number];
 interface View { at: Point; zoom: number }
 
-const { stops, classes, summary } = pageData<{ stops: Stop[]; classes: Klass[]; summary: string }>();
+/** `sample` is the public site's invented class; there, real classes are never listed. */
+const { stops, classes, summary, sample } = pageData<{ stops: Stop[]; classes: Klass[]; summary: string; sample: string | null }>();
 const cities = stops.flatMap(s => s.cities);
 const taughtIn = new Set(cities.map(c => c.iso_n3));
 const countries = (feature(world as any, (world as any).objects.countries) as any).features as any[];
@@ -35,6 +36,7 @@ let index = -1;                                  // which stop; -1 is the whole 
 let view = WHOLE, from = WHOLE, to = WHOLE, leftAt = 0;
 let named = 0, stayed = 0, last = 0, laps = 0;   // `named` runs 0..1 as the labels appear
 let playing = !still;
+let labels: { city: City; x: number; y: number; w: number; h: number }[] = [];   // where the names are, for taps
 
 const radius = (zoom: number) => Math.min(W * (W > 700 ? 0.23 : 0.4), H * 0.43) * zoom;
 const ease = (x: number) => x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
@@ -73,6 +75,7 @@ function render() {
 		if (index < 0) { pin(x, y, 15); continue; }
 		ctx.beginPath(); ctx.arc(x, y, 7 * unit, 0, 7); ctx.fillStyle = DOT; ctx.fill(); ctx.lineWidth = 2.2 * unit; ctx.strokeStyle = INK; ctx.stroke();
 	}
+	labels = [];
 	if (named > 0) names(here);
 }
 
@@ -87,6 +90,7 @@ function names(here: City[]) {
 	spots.forEach(({ c, at, wide }, i) => {
 		if (!seen(i)) return;
 		const y = mid + (i - (spots.length - 1) / 2) * row;
+		labels.push({ city: c, x: left - pad, y: y - row / 2, w: wide + pad * 2, h: row });
 		ctx.globalAlpha = seen(i);
 		ctx.beginPath(); ctx.moveTo(...at); ctx.lineTo(left - pad, y); ctx.strokeStyle = INK; ctx.lineWidth = 2.6 * unit; ctx.stroke();
 		ctx.beginPath(); ctx.roundRect(left - pad, y - row * 0.44, wide + pad * 2, row * 0.88, size * 0.32); ctx.fillStyle = YELLOW; ctx.fill();
@@ -110,10 +114,10 @@ function go(next: number) {
 	[...$('dots').children].forEach((d, i) => d.classList.toggle('on', i <= index));
 	if (still) { view = to; named = 1; render(); }
 }
-/** A place name in the panel; a button when it has classes to open. */
+/** A place name in the panel. Does the same as tapping its label on the globe. */
 function place(c: City) {
 	const n = classes.filter(k => k.city === c.name).length;
-	return el('li', {}, n ? el('button', { onclick: () => openList(c.name) }, `${c.name}: ${n} ${n === 1 ? 'class' : 'classes'}`) : c.name);
+	return el('li', {}, el('button', { onclick: () => openList(c.name) }, n ? `${c.name}: ${n} ${n === 1 ? 'class' : 'classes'}` : c.name));
 }
 function play(on: boolean) { playing = on; $('play').textContent = on ? 'Pause' : 'Play'; }
 
@@ -136,18 +140,48 @@ function frame(now: number) {
 	if (playing && stayed > (index >= 0 ? STAY_MS : laps > 1 ? SPIN_MS : FIRST_SPIN_MS)) go(index + 1);
 }
 
-let grab: { x: number; y: number; at: Point } | null = null;
-canvas.addEventListener('pointerdown', e => { grab = { x: e.clientX, y: e.clientY, at: view.at }; canvas.setPointerCapture(e.pointerId); play(false); });
+/** The place under a finger: a label first, then the nearest pin or dot in reach. */
+function placeAt(e: PointerEvent): City | null {
+	const box = canvas.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+	const label = labels.find(l => x >= l.x && x <= l.x + l.w && y >= l.y && y <= l.y + l.h);
+	if (label) return label.city;
+	const here = stops[index]?.cities ?? [];
+	let best: City | null = null, reach = Math.max(24, 24 * unit);
+	for (const c of cities) {
+		if (geoDistance([c.lng, c.lat], view.at) > 1.5) continue;
+		// A pin's head sits above its point; a dot is centred on it.
+		const [px, py] = globe([c.lng, c.lat])!, lift = here.includes(c) ? 29 * unit : index < 0 ? 22 * unit : 0;
+		const far = Math.min(Math.hypot(px - x, py - y), Math.hypot(px - x, py - lift - y));
+		if (far < reach) { best = c; reach = far; }
+	}
+	return best;
+}
+/** A place at this stop opens its card. One further off takes the globe there first, where the pins come apart. */
+function tapped(c: City) {
+	if (stops[index]?.cities.includes(c)) openList(c.name);
+	else go(stops.findIndex(s => s.cities.includes(c)));
+}
+
+let grab: { x: number; y: number; at: Point; moved: boolean } | null = null;
+canvas.addEventListener('pointerdown', e => { closeList(); grab = { x: e.clientX, y: e.clientY, at: view.at, moved: false }; canvas.setPointerCapture(e.pointerId); play(false); });
 canvas.addEventListener('pointermove', e => {
-	if (!grab) return;
+	if (!grab) { canvas.classList.toggle('over', e.pointerType === 'mouse' && !!placeAt(e)); return; }
+	// Fingers wobble: a few pixels is still a tap.
+	if (!grab.moved && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 8) return;
+	grab.moved = true;
 	const turn = 57 / radius(view.zoom);
 	view = to = { at: [grab.at[0] - (e.clientX - grab.x) * turn, clamp(grab.at[1] + (e.clientY - grab.y) * turn, -80, 80)], zoom: view.zoom };
 	leftAt = -Infinity;
 	render();
 });
-for (const end of ['pointerup', 'pointercancel'] as const) canvas.addEventListener(end, () => { grab = null; });
+canvas.addEventListener('pointercancel', () => { grab = null; });
+canvas.addEventListener('pointerup', e => {
+	const city = grab && !grab.moved ? placeAt(e) : null;
+	grab = null;
+	if (city) tapped(city);
+});
 
-// --- the class list for one city ---------------------------------------------
+// --- the card for one city ---------------------------------------------
 let listed = '', year: string | null = null;
 function openList(city: string) { listed = city; year = null; play(false); drawList(); list.querySelector<HTMLElement>('a, button')?.focus(); }
 function closeList() { list.hidden = true; }
@@ -161,6 +195,9 @@ function drawList() {
 			el('a', { href: `/class/${c.id}/` }, c.name),
 			...(year ? [] : [el('button', { onclick: () => { year = c.year; drawList(); } }, c.year)])))));
 	}
+	if (sample) parts.push(el('p', {}, 'Makers have learned here.'),
+		el('a', { class: 'button main', href: sample }, 'Try the sample class'), el('a', { class: 'button', href: '/hexagons/' }, 'Lesson library'));
+	else if (!mine.length) parts.push(el('p', {}, 'We’ve taught here.'));
 	parts.push(el('button', { class: 'quiet', onclick: closeList }, 'Close'));
 	list.replaceChildren(...parts);
 	list.hidden = false;

@@ -5,7 +5,7 @@ import { DEMO_RECORDS } from '../data/demo';
 import { gradesIn } from '../lib/lesson';
 import type { Skill } from '../lib/catalog';
 
-interface Hexagon { id: string; title: string; grades: string[]; sessions: number; time: string; badges: { id: string; level: number }[] }
+interface Hexagon { id: string; title: string; grades: string[]; sessions: number; time: string; badges: { id: string; level: number }[]; print: boolean }
 const { classId, grade, demo, skills, hexagons } = pageData<{ classId: string; grade: string; demo: boolean; skills: Skill[]; hexagons: Hexagon[] }>();
 const skill = new Map(skills.map(s => [s.id, s]));
 const hexagon = new Map(hexagons.map(h => [h.id, h]));
@@ -74,6 +74,26 @@ function openCard(s: Skill, depth: number) {
 const pretty = (d: string) => new Date(`${d}T12:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 function teach(id: string) { freshLesson(id); location.href = `../../teach/${id}/`; }
 
+const whenOf = (l: Records['lessons'][number]) =>
+	[l.date && `Taught ${pretty(l.date)}`, l.session && `session ${l.session}`].filter(Boolean).join(', ') || 'Taught';
+
+/** What a lesson in the journal was: its badges in words, and the way back to its slides. */
+function openLesson(title: string, id: string, when: string, badges: { id: string; level: number }[]) {
+	const h = hexagon.get(id);
+	$('lesson-h').textContent = title;
+	$('lesson-when').textContent = when;
+	$('lesson-badges').replaceChildren(...badges.map(b => {
+		const s = skill.get(b.id);
+		return el('li', { class: 'on' }, el('b', {}, `${s?.name ?? b.id}, level ${b.level}`), html('span', s?.levels[b.level] ?? ''));
+	}), ...(badges.length ? [] : [el('li', {}, 'No badges yet.')]));
+	$('lesson-links').replaceChildren(...(h ? [
+		el('button', { type: 'button', class: 'primary', onclick: () => teach(id) }, 'Show the slides'),
+		el('a', { class: 'button', href: `/hexagons/${id}/` }, 'Lesson details'),
+		...(h.print ? [el('a', { class: 'button', href: `/print/${id}/` }, 'Print the handouts')] : []),
+	] : []), el('button', {}, 'Close'));
+	$<HTMLDialogElement>('lesson').showModal();
+}
+
 function drawJournal() {
 	const done = records.lessons.filter(l => l.classId === classId);
 	const plan = records.plans[classId] ?? [];
@@ -84,10 +104,11 @@ function drawJournal() {
 	$('fewer').onclick = () => setTotal(total - 1);
 	$('more').onclick = () => setTotal(total + 1);
 
+	const titled = (id: string, open: () => void) => el('h3', {}, el('button', { class: 'open', onclick: open }, titleOf(id)));
 	const titleOf = (id: string) => hexagon.get(id)?.title ?? 'A lesson no longer in the library';
 	const rows: HTMLElement[] = done.map(l => el('li', { class: 'done' },
 		el('div', {},
-			el('h3', {}, titleOf(l.hexId)),
+			titled(l.hexId, () => openLesson(titleOf(l.hexId), l.hexId, whenOf(l), l.badges)),
 			el('p', {}, [l.date && pretty(l.date), l.session && `session ${l.session}`,
 				l.badges.map(b => `${skill.get(b.id)?.name ?? b.id} L${b.level}`).join(', ') || 'no badges yet'].filter(Boolean).join(' · '))),
 		el('button', { class: 'quiet', onclick: () => {
@@ -100,7 +121,7 @@ function drawJournal() {
 		} }, 'Remove')));
 	const setPlan = (next: string[]) => commit({ ...records, plans: { ...records.plans, [classId]: next } });
 	plan.forEach((id, i) => rows.push(el('li', { class: 'planned' },
-		el('div', {}, el('h3', {}, titleOf(id)), el('p', {}, i === 0 ? 'Up next' : 'Planned')),
+		el('div', {}, titled(id, () => openLesson(titleOf(id), id, 'Not taught yet. Badges to aim for:', hexagon.get(id)?.badges ?? [])), el('p', {}, i === 0 ? 'Up next' : 'Planned')),
 		el('button', { class: i === 0 ? 'primary' : '', disabled: !hexagon.has(id), onclick: () => teach(id) }, 'Teach'),
 		el('button', { class: 'quiet', onclick: () => setPlan(plan.filter((_, j) => j !== i)) }, 'Unplan'))));
 	for (let i = rows.length; i < total; i++) {

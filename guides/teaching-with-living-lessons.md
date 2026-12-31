@@ -28,6 +28,10 @@ On **What did we show today?**, tap **Did we show it?** for each badge the class
 earned. **Swap** changes a badge or its level. Then **Save lesson**. Nothing is
 recorded until you press it.
 
+To look back at a lesson, tap its name in the class journal. You see the date and
+badges, and **Show the slides** opens it again. Saving from there adds a new
+lesson; it never changes the old one.
+
 Saved the wrong thing? Change it and save again. It updates the same lesson.
 To undo a whole lesson, press **Remove** in the class journal. **Put it back**
 reverses that until you leave the page.
