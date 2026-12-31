@@ -23,8 +23,10 @@ const summary = `${cities.length} places in ${new Set(cities.map(c => c.iso_n3))
 const known = new Set(cities.map(c => c.name));
 const lost = classes.find(c => !c.demo && !known.has(c.city));
 if (lost) throw new Error(`Class "${lost.id}" is in ${lost.city}, which is not a taught city in design/atlas/places.json. Add it there so it appears on the globe.`);
+// The public site lists no real classes, so a tapped place offers the sample class instead (D38).
+const sample = active.every(c => c.demo) && active.length ? `/class/${active[0].id}/` : null;
 const data = {
-  stops, summary,
+  stops, summary, sample,
   classes: classes.filter(c => !c.demo).map(c => ({ id: c.id, name: c.name, school: c.school, year: c.year, city: c.city })),
 };
 ---
